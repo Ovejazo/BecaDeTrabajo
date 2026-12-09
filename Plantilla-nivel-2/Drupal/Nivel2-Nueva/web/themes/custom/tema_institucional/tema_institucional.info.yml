@@ -7,6 +7,7 @@ base theme: starterkit_theme
 regions:
   header: 'Cabecera (Menú y Logo)'
   hero: 'Banner Principal'
+  sidebar_left: 'Barra Lateral Izquierda'
   content: 'Contenido Principal'
   footer: 'Pie de Página'
 

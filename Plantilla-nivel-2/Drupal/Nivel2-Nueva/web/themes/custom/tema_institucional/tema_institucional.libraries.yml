@@ -4,3 +4,4 @@ global-styling:
       css/style.css: {}
   js:
     js/carousel.js: {}
+    js/accesibilidad.js: {}

@@ -16,7 +16,19 @@
 {# Contenido de la página #}
 <main class="main-content">
   <div class="container">
-    {{ page.content }}
+    {% set sidebar_content = page.sidebar_left|render %}
+    {% if sidebar_content|striptags|trim is not empty %}
+      <div class="layout-con-sidebar">
+        <aside class="sidebar-izquierda">
+          {{ sidebar_content }}
+        </aside>
+        <div class="contenido-principal">
+          {{ page.content }}
+        </div>
+      </div>
+    {% else %}
+      {{ page.content }}
+    {% endif %}
   </div>
 </main>
 
