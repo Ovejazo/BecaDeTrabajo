@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Plantilla del bloque Hero Slider / Banner Principal - USACH Nivel 3.
+ */
+#}
+<section{{ attributes.addClass('section-hero-split') }}>
+    {{ title_prefix }}
+    {{ title_suffix }}
+
+    <div class="container hero-split-grid">
+        <div class="hero-split-content">
+            <h1 id="heroSlideTitle">{{ hero_title|default(hero.field_titulo.value|default('Revisa las colecciones'))|raw }}</h1>
+            <div id="heroSlideDesc">
+                {{ hero_desc|default(hero.field_descripcion.value)|raw }}
+            </div>
+
+            <a href="{{ hero_btn_url|default('#colecciones') }}" class="btn-usach-pill btn-teal-outline" id="heroSlideBtn">
+                {{ hero_btn_title|default('VER AQUÍ') }}
+            </a>
+
+            <div class="hero-split-nav">
+                <button class="hero-nav-circle" id="heroPrevBtn" aria-label="Anterior">&#10094;</button>
+                <button class="hero-nav-circle" id="heroNextBtn" aria-label="Siguiente">&#10095;</button>
+            </div>
+        </div>
+
+        <div class="hero-split-image">
+            {% if hero_img_url %}
+                <img src="{{ hero_img_url }}" alt="{{ hero_title|default('Banner Principal') }}" class="hero-rounded-img" id="heroSlideImg">
+            {% elseif hero.field_imagen.entity %}
+                <img src="{{ file_url(hero.field_imagen.entity.getFileUri()) }}" alt="{{ hero.field_titulo.value|default('Banner Principal') }}" class="hero-rounded-img" id="heroSlideImg">
+            {% else %}
+                <img src="{{ base_path ~ directory }}/images/6-EspaciosUsach.jpg" alt="Colección IDEA" class="hero-rounded-img" id="heroSlideImg">
+            {% endif %}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,146 @@
+/* ==========================================================================
+   DIRECTORIO DE ACADÉMICOS - USACH NIVEL 3
+   ========================================================================== */
+
+.academicos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 20px;
+    margin-bottom: 50px;
+}
+
+.academico-card {
+    background: #ffffff;
+    border: 1px solid #e5e9ec;
+    border-radius: 14px;
+    padding: 28px 18px 24px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.academico-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-color: var(--usach-teal-alt, #008077);
+}
+
+.academico-foto-wrapper {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 18px;
+    position: relative;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #f0f4f5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+}
+
+.academico-foto-wrapper a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.academico-foto {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.academico-card:hover .academico-foto {
+    transform: scale(1.05);
+}
+
+.academico-foto-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef5f4;
+}
+
+.academico-nombre {
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 8px;
+    color: var(--usach-teal-alt, #008077);
+}
+
+.academico-nombre a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.academico-nombre a:hover {
+    color: var(--usach-teal-dark, #004d47);
+    text-decoration: underline;
+}
+
+.academico-cargo {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--usach-orange, #ea7600);
+    margin: 0 0 12px;
+}
+
+.academico-correo {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0 0 5px;
+    word-break: break-all;
+}
+
+.academico-correo a {
+    color: #555555;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.academico-correo a:hover {
+    color: var(--usach-teal-alt, #008077);
+    text-decoration: underline;
+}
+
+.academico-telefono {
+    font-size: 12.5px;
+    color: #777777;
+    margin: 0;
+}
+
+/* Responsividad de las tarjetas */
+@media (max-width: 1200px) {
+    .academicos-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 860px) {
+    .academicos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+    .academico-foto-wrapper {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 520px) {
+    .academicos-grid {
+        grid-template-columns: 1fr;
+    }
+}

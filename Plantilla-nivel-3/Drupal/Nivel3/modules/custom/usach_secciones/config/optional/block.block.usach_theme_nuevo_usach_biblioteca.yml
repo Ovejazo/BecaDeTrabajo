@@ -1,0 +1,44 @@
+langcode: es
+status: false
+dependencies:
+  module:
+    - usach_secciones
+  theme:
+    - usach_theme_nuevo
+id: usach_theme_nuevo_usach_biblioteca
+theme: usach_theme_nuevo
+region: modulos_opcionales
+weight: 0
+provider: null
+plugin: 'usach_seccion:biblioteca'
+settings:
+  id: 'usach_seccion:biblioteca'
+  label: 'Biblioteca digital'
+  label_display: ''
+  provider: usach_secciones
+  items:
+    -
+      titulo: Protocolo
+      detalle: 'Buenas Prácticas'
+      enlace: /
+    -
+      titulo: Revista
+      detalle: 'Historia social y de las Mentalidades'
+      enlace: /
+    -
+      titulo: Conversatorio
+      detalle: 'Red de Egresados/as'
+      enlace: /
+    -
+      titulo: Solicitudes
+      detalle: 'y constancias para regularizar situación económica'
+      enlace: /
+    -
+      titulo: Repositorio
+      detalle: Departamental
+      enlace: /
+    -
+      titulo: Memorias
+      detalle: 'de Chuchunco'
+      enlace: /
+visibility: {  }

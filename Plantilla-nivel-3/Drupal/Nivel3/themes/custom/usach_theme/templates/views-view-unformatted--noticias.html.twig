@@ -1,0 +1,58 @@
+{#
+/**
+ * @file
+ * Filas de la vista Noticias - USACH Nivel 3.
+ *
+ * Variables disponibles:
+ * - noticias_list: Arreglo procesado en el preprocess del tema con datos dinámicos.
+ * - rows: Filas estándar de Drupal Views si no se procesan en preprocess.
+ */
+#}
+<div class="noticias-asymm-grid">
+  {% if noticias_list is not empty %}
+    {# 1. Noticia Grande (Izquierda) - La más reciente #}
+    {% set primera = noticias_list[0] %}
+    <article class="noticia-large-card">
+        <a href="{{ primera.url }}">
+            <img src="{{ primera.image }}" alt="{{ primera.title }}" class="noticia-large-img">
+        </a>
+        <div class="noticia-large-body">
+            <span class="noticia-date-teal">{{ primera.date }}</span>
+            <h3 class="noticia-large-title">
+                <a href="{{ primera.url }}">{{ primera.title }}</a>
+            </h3>
+            <div>
+                <a href="{{ primera.url }}" class="btn-usach-pill btn-teal-outline">VER MÁS</a>
+            </div>
+        </div>
+    </article>
+
+    {# 2. Noticias Pequeñas Apiladas (Derecha) - 2da y 3ra #}
+    {% if noticias_list|length > 1 %}
+      <div class="noticias-small-stack">
+        {% for noticia in noticias_list|slice(1, 2) %}
+          <article class="noticia-horizontal-card">
+              <a href="{{ noticia.url }}">
+                  <img src="{{ noticia.image }}" alt="{{ noticia.title }}" class="noticia-h-img">
+              </a>
+              <div class="noticia-h-body">
+                  <div>
+                      <span class="noticia-date-teal">{{ noticia.date }}</span>
+                      <h4 class="noticia-h-title">
+                          <a href="{{ noticia.url }}">{{ noticia.title }}</a>
+                      </h4>
+                  </div>
+                  <div>
+                      <a href="{{ noticia.url }}" class="btn-usach-pill btn-teal-outline">VER MÁS</a>
+                  </div>
+              </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% else %}
+    {% for row in rows %}
+      {{ row.content }}
+    {% endfor %}
+  {% endif %}
+</div>

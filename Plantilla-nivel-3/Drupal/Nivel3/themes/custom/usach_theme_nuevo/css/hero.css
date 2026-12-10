@@ -1,0 +1,199 @@
+/* ==========================================================================
+   BANNER / HERO PRINCIPAL - NUEVO DISEÑO (USACH TECNOLÓGICO)
+   ========================================================================== */
+
+.section-hero-split {
+    padding: 60px 0 50px;
+    background-color: #ffffff;
+    /* Fondo con degradado sutil hacia la esquina inferior derecha */
+    background: linear-gradient(145deg, #ffffff 65%, #f4f6f8 100%);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.hero-carousel-container {
+    position: relative;
+    width: 100%;
+    display: block;
+}
+
+.hero-carousel-slide {
+    width: 100%;
+}
+
+.hero-split-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 50px;
+    align-items: center;
+    width: 100%;
+}
+
+/* --- MARCAS DE AGUA INSTITUCIONALES (ONDAS CONCÉNTRICAS) --- */
+
+/* Círculo 1: Esquina superior derecha (detrás de la fotografía) */
+.hero-split-grid::before {
+    content: "";
+    position: absolute;
+    top: -45px;
+    right: -60px;
+    width: 420px;
+    height: 420px;
+    background-image: url('../images/circulos.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Círculo 2: Centro (flotando entre texto y fotografía) */
+.hero-split-grid::after {
+    content: "";
+    position: absolute;
+    top: 22%;
+    left: 37%;
+    width: 350px;
+    height: 350px;
+    background-image: url('../images/circulos.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Columna Izquierda: Textos */
+.hero-split-content {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+}
+
+.hero-split-content h1 {
+    font-family: 'Montserrat', 'Open Sans', sans-serif;
+    font-size: clamp(28px, 2.5vw, 36px);
+    font-weight: 800;
+    color: #2b3640 !important; /* Azul pizarra oscuro en vez de verde */
+    line-height: 1.25;
+    margin-bottom: 20px;
+    text-transform: none;      /* Permite mayúsculas y minúsculas naturales */
+}
+
+.hero-split-content p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    color: #4a5568 !important;
+    line-height: 1.65;
+    margin-bottom: 30px;
+}
+
+/* Botón Naranjo Relleno "Ver Más" */
+.hero-split-content .btn-usach-pill,
+.hero-split-content a.btn-teal-outline,
+.hero-split-content a#heroSlideBtn {
+    display: inline-block;
+    background-color: var(--usach-orange, #ea7600) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 25px !important;
+    padding: 11px 32px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 14px rgba(234, 118, 0, 0.35) !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer;
+}
+
+.hero-split-content .btn-usach-pill:hover,
+.hero-split-content a.btn-teal-outline:hover,
+.hero-split-content a#heroSlideBtn:hover {
+    background-color: #d66c00 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(234, 118, 0, 0.45) !important;
+}
+
+/* Contenedor de flechas (solo aparece si hay más de 1 slide) */
+.hero-split-nav {
+    display: flex !important;
+    gap: 12px;
+    margin-top: 25px;
+}
+/* Botones circulares con la nueva paleta oscura/naranja */
+.hero-nav-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #2b3640;   /* Gris pizarra oscuro institucional */
+    color: #ffffff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.hero-nav-circle:hover {
+    background-color: #ea7600;   /* Naranjo USACH al pasar el mouse */
+    transform: scale(1.08);
+}
+
+/* Columna Derecha: Foto limpia con bordes redondeados (Se elimina el marco verde) */
+.hero-split-image {
+    position: relative;
+    z-index: 2;
+    border: none !important;                 /* Quita el borde verde grueso */
+    border-radius: 14px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12) !important;
+    overflow: hidden;
+}
+
+.hero-rounded-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 14px !important;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.hero-split-image:hover .hero-rounded-img {
+    transform: scale(1.02);
+}
+
+/* Adaptación para pantallas móviles */
+@media (max-width: 900px) {
+    .hero-split-grid::before {
+        width: 260px;
+        height: 260px;
+        top: -30px;
+        right: -40px;
+        opacity: 0.35;
+    }
+
+    .hero-split-grid::after {
+        display: none; /* Oculta el círculo central en móvil para no entorpecer el texto centrado */
+    }
+
+    .hero-split-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-split-content {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-rounded-img {
+        height: 300px;
+    }
+}

@@ -1,0 +1,168 @@
+/* ==========================================================================
+   SECCIÓN ACCESOS DIRECTOS / OFERTAS ACADÉMICAS (USACH TECNOLÓGICO)
+   ========================================================================== */
+.section-quick-pills {
+    background-color: #f7f9fa; /* Fondo gris tenue de la franja */
+    padding: 30px 0;
+    width: 100%;
+    border-top: 1px solid #edf0f2;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.quick-pills-layout {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 110px;
+    box-sizing: border-box;
+}
+
+/* Contenedor de los 3 accesos a la izquierda */
+.quick-pills-list {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+/* Cada tarjeta / acceso */
+.quick-pill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+    min-width: 110px; /*Aquí ajustamos que tanto se separan las tarjetas*/
+}
+
+.quick-pill-item:hover {
+    transform: translateY(-3px);
+}
+
+/* Envoltura del ícono y el botón + */
+.quick-pill-icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.quick-pill-svg {
+    width: 36px;
+    height: 36px;
+    stroke: #627181; /* Gris pizarra del trazo */
+    stroke-width: 1.8;
+    fill: none;
+    transition: stroke 0.2s ease;
+}
+
+.quick-pill-item:hover .quick-pill-svg {
+    stroke: #2b3640;
+}
+
+/* Insignia redonda con el signo + */
+.pill-badge-plus {
+    position: absolute;
+    top: -2px;
+    right: -10px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 17px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    user-select: none;
+}
+
+/* Barra horizontal de color */
+.pill-color-bar {
+    width: 76px;
+    height: 3.5px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    transition: width 0.2s ease;
+}
+
+.quick-pill-item:hover .pill-color-bar {
+    width: 84px;
+}
+
+/* Texto inferior (Admisión, Doctorados, Magísteres) */
+.quick-pill-label {
+    font-family: 'Open Sans', Arial, sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2b3640;
+    letter-spacing: -0.1px;
+    transition: color 0.2s ease;
+}
+
+/* --- COLORES DE CADA ITEM --- */
+
+/* 1. Admisión (Azul) */
+.item-blue .pill-badge-plus {
+    background-color: #1982c4;
+}
+.item-blue .pill-color-bar {
+    background-color: #1982c4;
+}
+.item-blue:hover .quick-pill-label {
+    color: #1982c4;
+}
+
+/* 2. Doctorados (Naranjo) */
+.item-orange .pill-badge-plus {
+    background-color: #ea7600;
+}
+.item-orange .pill-color-bar {
+    background-color: #ea7600;
+}
+.item-orange:hover .quick-pill-label {
+    color: #ea7600;
+}
+
+/* 3. Magísteres (Morado) */
+.item-purple .pill-badge-plus {
+    background-color: #7b3f94;
+}
+.item-purple .pill-color-bar {
+    background-color: #7b3f94;
+}
+.item-purple:hover .quick-pill-label {
+    color: #7b3f94;
+}
+
+/* --- TEXTO DERECHO --- */
+.quick-pills-slogan {
+    max-width: 360px;
+}
+
+.quick-pills-slogan p {
+    font-family: 'Open Sans', Arial, sans-serif;
+    font-size: 15px;
+    color: #2b3640;
+    line-height: 1.45;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Responsive para celulares */
+@media (max-width: 900px) {
+    .quick-pills-layout {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+    .quick-pills-list {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+}

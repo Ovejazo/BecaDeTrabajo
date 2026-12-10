@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Plantilla principal de la vista Noticias - USACH Nivel 3 (Diseño Institucional Tecnológico).
+ */
+#}
+<section class="section-noticias-nivel3" id="noticias">
+    <div class="container">
+        <div class="section-header-institutional">
+            <div class="header-indicator">
+                <span class="indicator-circle"></span>
+                <span class="indicator-line"></span>
+                <span class="indicator-dot"></span>
+            </div>
+            <h2 class="section-title-institutional">NOTICIAS</h2>
+        </div>
+
+        {{ rows }}
+
+        {% if view.current_display == 'block_1' or view.current_display == 'default' %}
+          <div class="noticias-actions-center">
+              <a href="{{ base_path }}noticias" class="btn-usach-pill btn-orange-pill">
+                  + Ver Más
+              </a>
+          </div>
+        {% endif %}
+    </div>
+</section>

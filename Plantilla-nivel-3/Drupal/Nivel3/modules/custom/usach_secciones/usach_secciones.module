@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * Registers the template shared by the optional USACH blocks.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function usach_secciones_theme(): array {
+  return [
+    'usach_seccion' => [
+      'variables' => [
+        'tipo' => NULL,
+        'titulo' => NULL,
+        'elementos' => [],
+      ],
+    ],
+  ];
+}

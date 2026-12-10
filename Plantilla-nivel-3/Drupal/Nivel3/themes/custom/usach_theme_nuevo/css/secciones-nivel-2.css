@@ -1,0 +1,342 @@
+/* Institutional Nivel 2 designs for the optional blocks on this theme. */
+.usach-seccion:is(.usach-seccion--biblioteca, .usach-seccion--faq, .usach-seccion--indicadores) {
+  position: relative;
+  isolation: isolate;
+  max-width: 1150px;
+  margin: 70px auto;
+  padding: 0 25px;
+  color: #2b3b42;
+}
+
+.usach-seccion:is(.usach-seccion--biblioteca, .usach-seccion--faq, .usach-seccion--indicadores)::before {
+  position: absolute;
+  z-index: -1;
+  top: -58px;
+  left: 0;
+  width: 150px;
+  height: 160px;
+  background: url("../images/leon.svg") no-repeat center / contain;
+  pointer-events: none;
+  content: "";
+}
+
+.usach-seccion:is(.usach-seccion--biblioteca, .usach-seccion--faq, .usach-seccion--indicadores) .usach-seccion__titulo {
+  position: relative;
+  min-height: 32px;
+  margin: 0 0 35px;
+  padding-left: 95px;
+  color: #2b3b42;
+  font: 700 1.45rem/1.2 "Open Sans", sans-serif;
+  letter-spacing: 2.5px;
+}
+
+.usach-seccion:is(.usach-seccion--biblioteca, .usach-seccion--faq, .usach-seccion--indicadores) .usach-seccion__titulo::before,
+.usach-seccion:is(.usach-seccion--biblioteca, .usach-seccion--faq, .usach-seccion--indicadores) .usach-seccion__titulo::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  content: "";
+}
+
+.usach-seccion:is(.usach-seccion--biblioteca, .usach-seccion--faq, .usach-seccion--indicadores) .usach-seccion__titulo::before {
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #2b3b42 4px, #e66400 4.5px);
+}
+
+.usach-seccion:is(.usach-seccion--biblioteca, .usach-seccion--faq, .usach-seccion--indicadores) .usach-seccion__titulo::after {
+  left: 38px;
+  width: 42px;
+  height: 1.5px;
+  background: #94a3b8;
+}
+
+/* Biblioteca digital */
+.usach-seccion.usach-seccion--biblioteca::after {
+  position: absolute;
+  z-index: -2;
+  inset-block: -40px -35px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: url("../images/onda.svg") no-repeat center 18% / 100% auto;
+  pointer-events: none;
+  content: "";
+}
+
+.usach-seccion.usach-seccion--biblioteca .usach-seccion__titulo {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.usach-seccion.usach-seccion--biblioteca .usach-seccion__titulo::before {
+  box-shadow: 0 2px 6px rgb(230 100 0 / 35%);
+}
+
+.usach-seccion--biblioteca .usach-seccion__grilla {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.usach-seccion--biblioteca .usach-seccion__recurso {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-content: center;
+  gap: 3px 18px;
+  box-sizing: border-box;
+  min-height: 92px;
+  padding: 18px 22px;
+  border: 1.5px solid #e66400;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f9fafb, #f1f3f5);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+  text-align: left;
+}
+
+.usach-seccion--biblioteca .usach-seccion__recurso::before {
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 38px;
+  height: 38px;
+  background: url("../images/biblioteca-libro.png") no-repeat center / contain;
+  content: "";
+}
+
+.usach-seccion--biblioteca .usach-seccion__recurso > :is(h3, p) {
+  grid-column: 2;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.usach-seccion--biblioteca .usach-seccion__recurso h3 {
+  color: #e66400;
+  font: 700 1rem/1.2 "Open Sans", sans-serif;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.usach-seccion--biblioteca .usach-seccion__recurso p {
+  color: #2b3b42;
+  font: 400 .85rem/1.35 "Open Sans", sans-serif;
+}
+
+.usach-seccion--biblioteca .usach-seccion__recurso h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.usach-seccion--biblioteca .usach-seccion__recurso h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.usach-seccion--biblioteca .usach-seccion__recurso:has(a:is(:hover, :focus-visible)) {
+  background: linear-gradient(180deg, #fff 65%, #e2e8f0);
+  box-shadow: 0 10px 22px rgb(0 0 0 / 16%);
+}
+
+.usach-seccion--biblioteca .usach-seccion__recurso:focus-within {
+  outline: 2px solid #2b3b42;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .usach-seccion--biblioteca .usach-seccion__recurso:has(a) {
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+
+  .usach-seccion--biblioteca .usach-seccion__recurso:has(a:hover) {
+    transform: translateY(-4px);
+  }
+}
+
+/* Preguntas frecuentes */
+.usach-seccion--faq .usach-seccion__preguntas {
+  display: grid;
+  gap: clamp(20px, 4vw, 48px);
+}
+
+.usach-seccion--faq .usach-seccion__preguntas details {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fdf0e8;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 8%);
+}
+
+.usach-seccion--faq .usach-seccion__preguntas details[open] {
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
+
+.usach-seccion--faq .usach-seccion__preguntas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px clamp(14px, 3vw, 24px) 18px clamp(14px, 3vw, 34px);
+  border-left: 12px solid #e66400;
+  border-radius: 9px;
+  background: #fff;
+  color: #2b3b42;
+  font: 600 1.02rem/1.4 "Open Sans", sans-serif;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.usach-seccion--faq .usach-seccion__preguntas summary:hover {
+  background: #fcfcfc;
+}
+
+.usach-seccion--faq .usach-seccion__preguntas summary::-webkit-details-marker {
+  display: none;
+}
+
+.usach-seccion--faq .usach-seccion__preguntas summary::after {
+  flex: 0 0 32px;
+  box-sizing: border-box;
+  height: 32px;
+  border: 2px solid #e66400;
+  border-radius: 50%;
+  background:
+    linear-gradient(#2b3b42, #2b3b42) center / 10px 2px no-repeat,
+    linear-gradient(#2b3b42, #2b3b42) center / 2px 10px no-repeat;
+  content: "";
+}
+
+.usach-seccion--faq .usach-seccion__preguntas details[open] summary::after {
+  background-size: 10px 2px, 0 0;
+}
+
+.usach-seccion--faq .usach-seccion__preguntas summary:focus-visible {
+  outline: 2px solid #2b3b42;
+  outline-offset: -3px;
+}
+
+.usach-seccion--faq .usach-seccion__preguntas p {
+  margin: 0;
+  padding: 22px clamp(20px, 4vw, 46px) 24px;
+  color: #2b3b42;
+  font-size: .92rem;
+  line-height: 1.65;
+}
+
+/* Indicadores */
+.usach-seccion--indicadores .usach-seccion__grilla {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 710px;
+  margin: 0 auto;
+}
+
+.usach-seccion--indicadores .usach-seccion__indicador {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-height: 335px;
+  padding: 56px 18px 28px;
+  border: 4px solid var(--indicador-borde, #333f48);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--indicador-inicio, #54626f), var(--indicador-fin, #2f3c46));
+  color: #fff;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 14%);
+}
+
+.usach-seccion--indicadores .usach-seccion__indicador:nth-child(4n + 1) {
+  --indicador-inicio: #e28052;
+  --indicador-fin: #c85627;
+  --indicador-borde: #e06d38;
+}
+
+.usach-seccion--indicadores .usach-seccion__indicador:nth-child(4n + 3) {
+  --indicador-inicio: #b067c0;
+  --indicador-fin: #7d2f91;
+  --indicador-borde: #8c3c9e;
+}
+
+.usach-seccion--indicadores .usach-seccion__indicador:nth-child(4n) {
+  --indicador-inicio: #43a3e2;
+  --indicador-fin: #0f78bd;
+  --indicador-borde: #1685cc;
+}
+
+.usach-seccion--indicadores .usach-seccion__indicador::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 110px;
+  height: 50px;
+  transform: translateX(-50%);
+  border-radius: 0 0 110px 110px;
+  background: repeating-radial-gradient(circle at 50% 0, transparent 0 4px, rgb(255 255 255 / 35%) 4.5px 5.5px);
+  pointer-events: none;
+  content: "";
+}
+
+.usach-seccion--indicadores .usach-seccion__indicador strong {
+  margin: 0 0 24px;
+  color: #fff;
+  font: 700 clamp(2rem, 5vw, 3.1rem)/1.1 "Open Sans", sans-serif;
+  text-align: center;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+  overflow-wrap: anywhere;
+}
+
+.usach-seccion--indicadores .usach-seccion__indicador h3 {
+  margin: 0;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 992px) {
+  .usach-seccion--biblioteca .usach-seccion__grilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .usach-seccion--indicadores .usach-seccion__grilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .usach-seccion:is(.usach-seccion--biblioteca, .usach-seccion--faq, .usach-seccion--indicadores) {
+    margin: 46px auto;
+    padding-inline: 18px;
+  }
+
+  .usach-seccion:is(.usach-seccion--biblioteca, .usach-seccion--faq, .usach-seccion--indicadores) .usach-seccion__titulo {
+    padding-left: 66px;
+    font-size: 1.2rem;
+    letter-spacing: .08em;
+  }
+
+  .usach-seccion:is(.usach-seccion--biblioteca, .usach-seccion--faq, .usach-seccion--indicadores) .usach-seccion__titulo::after {
+    width: 20px;
+  }
+
+  .usach-seccion--biblioteca .usach-seccion__grilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .usach-seccion--indicadores .usach-seccion__grilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .usach-seccion--indicadores .usach-seccion__indicador {
+    min-height: 200px;
+  }
+}

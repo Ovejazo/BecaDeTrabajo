@@ -1,0 +1,178 @@
+/* ==========================================================================
+   SECCIÓN ALIANZAS / INDEXACIONES - TECNOLÓGICO NIVEL 3 (DISEÑO INSTITUCIONAL)
+   ========================================================================== */
+
+.section-alianzas,
+.section-alianzas-nivel3 {
+    padding: 50px 0 65px;
+    background-color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- 1. ENCABEZADO INSTITUCIONAL ALIANZAS (INDICADOR AZUL CELESTE INSTITUCIONAL) --- */
+.section-alianzas .section-header-institutional,
+.section-alianzas-nivel3 .section-header-institutional {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.section-alianzas .indicator-circle,
+.section-alianzas-nivel3 .indicator-circle {
+    width: 20px;
+    height: 20px;
+    background-color: #0284c7; /* Azul celeste / cerúleo institucional */
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.section-alianzas .indicator-line,
+.section-alianzas-nivel3 .indicator-line {
+    width: 22px;
+    height: 2px;
+    background-color: #64748b;
+    display: inline-block;
+}
+
+.section-alianzas .indicator-dot,
+.section-alianzas-nivel3 .indicator-dot {
+    width: 5px;
+    height: 5px;
+    background-color: #64748b;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.section-alianzas .section-title-institutional,
+.section-alianzas-nivel3 .section-title-institutional {
+    font-family: var(--font-heading, "Montserrat", "Open Sans", sans-serif);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #2b3640;
+    margin: 0;
+    line-height: 1;
+}
+
+/* Ocultar títulos antiguos si persisten en cache */
+.section-alianzas .section-title-teal {
+    display: none !important;
+}
+
+/* --- 2. CONTENEDOR Y GRILLA DE LOGOS INSTITUCIONALES --- */
+.alianzas-slider-wrapper {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 0 !important;
+}
+
+/* Ocultar botones de navegación antiguos que no van en el diseño institucional */
+.alianza-nav-arrow {
+    display: none !important;
+}
+
+.alianzas-grid,
+.alianzas-logos {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    align-items: center !important;
+    justify-items: center !important;
+    gap: 40px 30px !important;
+    width: 100% !important;
+    max-width: 1140px !important;
+    margin: 0 auto !important;
+    padding: 10px 0 !important;
+    overflow: visible !important;
+}
+
+/* Item individual de logo */
+.alianza-logo-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 70px;
+    padding: 8px 16px;
+    box-sizing: border-box;
+}
+
+.alianzas-grid img,
+.alianzas-logos img,
+.alianza-logo-item img {
+    max-height: 56px !important;
+    max-width: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    flex: none !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.04));
+    transition: transform 0.28s ease, filter 0.28s ease !important;
+    display: block;
+}
+
+/* Efecto hover suave y refinado */
+.alianzas-grid img:hover,
+.alianzas-logos img:hover,
+.alianza-logo-item:hover img {
+    transform: scale(1.08) !important;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.09)) !important;
+}
+
+/* --- 3. RESPONSIVE --- */
+@media (max-width: 991px) {
+    .alianzas-grid,
+    .alianzas-logos {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 35px 25px !important;
+    }
+
+    .alianza-logo-item {
+        height: 65px;
+    }
+
+    .alianzas-grid img,
+    .alianzas-logos img,
+    .alianza-logo-item img {
+        max-height: 50px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .section-alianzas,
+    .section-alianzas-nivel3 {
+        padding: 38px 0 50px;
+    }
+
+    .section-alianzas .section-header-institutional,
+    .section-alianzas-nivel3 .section-header-institutional {
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    .section-alianzas .section-title-institutional,
+    .section-alianzas-nivel3 .section-title-institutional {
+        font-size: 18px;
+        letter-spacing: 1.8px;
+    }
+
+    .alianzas-grid,
+    .alianzas-logos {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+    }
+
+    .alianza-logo-item {
+        height: 60px;
+    }
+
+    .alianzas-grid img,
+    .alianzas-logos img,
+    .alianza-logo-item img {
+        max-height: 48px !important;
+    }
+}

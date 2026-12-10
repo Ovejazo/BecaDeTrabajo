@@ -1,0 +1,19 @@
+langcode: es
+status: false
+dependencies:
+  module:
+    - usach_secciones
+  theme:
+    - tema_historia
+id: tema_historia_usach_alianzas
+theme: tema_historia
+region: modulos_opcionales
+weight: 1
+provider: null
+plugin: 'usach_seccion:alianzas'
+settings:
+  id: 'usach_seccion:alianzas'
+  label: 'Alianzas'
+  label_display: ''
+  provider: usach_secciones
+visibility: {}

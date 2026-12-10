@@ -1,0 +1,39 @@
+<header class="site-header">
+    <div class="header-inner">
+        <div class="site-branding">
+            <a href="{{ front_page }}">
+                <img src="{{ base_path ~ directory }}/images/LogoUsach.webp" alt="USACH" class="header-logo-img">
+                <div class="site-title-group">
+                    <span class="site-sublabel">NOMBRE DE LA</span>
+                    <span class="site-main-title">DIRECCIÓN O DPTO</span>
+                </div>
+            </a>
+        </div>
+
+        <button class="menu-toggle" id="mobileMenuBtnN3" aria-label="Abrir Menú">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-navigation" id="siteNavN3">
+            {# Si hay un bloque de menú asignado a la región 'primary_menu' en Drupal, lo imprime dinámicamente #}
+            {% if page.primary_menu %}
+                {{ page.primary_menu }}
+            {% else %}
+                {# Menú de respaldo si aún no se coloca el bloque en la región #}
+                <ul class="nav-menu-list">
+                    <li><a href="{{ front_page }}" class="{{ current_page_alias == '' ? 'is-active' : '' }}">Inicio</a></li>
+                    <li><a href="{{ base_path }}departamento">Departamento</a></li>
+                    <li><a href="{{ base_path }}programas" class="{{ current_page_alias == 'programas' ? 'is-active' : '' }}">Programas</a></li>
+                    <li><a href="{{ base_path }}investigacion">Investigación</a></li>
+                    <li><a href="{{ base_path }}publicaciones">Publicaciones</a></li>
+                    <li class="nav-item-vime">
+                        <span class="vime-badge">Vinculación con el Medio</span>
+                        <a href="{{ base_path }}vime">VIME</a>
+                    </li>
+                    <li><a href="{{ base_path }}buenas-practicas">Comité Buenas Prácticas</a></li>
+                    <li><a href="{{ base_path }}multimedia">Multimedia</a></li>
+                </ul>
+            {% endif %}
+        </nav>
+    </div>
+</header>

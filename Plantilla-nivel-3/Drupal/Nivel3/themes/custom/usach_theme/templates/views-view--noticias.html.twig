@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Plantilla principal de la vista Noticias - USACH Nivel 3.
+ */
+#}
+<section class="section-noticias-nivel3" id="noticias">
+    <div class="container">
+        <div class="section-header-left">
+            <h2 class="section-title-teal">Noticias</h2>
+        </div>
+
+        {{ rows }}
+
+        {% if view.current_display == 'block_1' or view.current_display == 'default' %}
+          <div style="text-align: center;">
+              <a href="{{ base_path }}noticias" class="btn-usach-pill btn-teal-solid">
+                  VER MÁS NOTICIAS
+              </a>
+          </div>
+        {% endif %}
+    </div>
+</section>

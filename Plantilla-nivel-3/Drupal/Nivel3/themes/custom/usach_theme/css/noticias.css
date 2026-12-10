@@ -1,0 +1,373 @@
+/* ==========================================================================
+   GRILLA DE NOTICIAS DE 3 EN 3 (VISTAS DRUPAL) - ESTÁNDAR USACH
+   ========================================================================== */
+
+/* 1. Contenedor en 3 columnas iguales */
+.views-view-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 30px !important;
+    width: 100% !important;
+}
+
+/* Rompe las filas rígidas de Drupal para que fluyan de 3 en 3 */
+.views-view-grid .views-row {
+    display: contents !important;
+}
+
+/* 2. Tarjeta blanca con sombra y esquinas redondeadas */
+.views-view-grid .views-col {
+    width: 100% !important;
+    float: none !important;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 22px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.views-view-grid .views-col:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+}
+
+/* 3. Imagen arriba ajustada al ancho */
+.views-view-grid .views-field-field-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.views-view-grid .views-field-field-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.views-view-grid .views-col:hover .views-field-field-image img {
+    transform: scale(1.03);
+}
+
+/* 4. Márgenes internos de los textos */
+.views-view-grid .views-field-created,
+.views-view-grid .views-field-title,
+.views-view-grid .views-field-body,
+.views-view-grid .views-field-view-node {
+    padding: 0 22px;
+}
+
+/* 5. Fecha en color naranja */
+.views-view-grid .views-field-created {
+    color: #ea580c;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* 6. Título en verde azulado USACH */
+.views-view-grid .views-field-title {
+    margin-bottom: 12px;
+}
+
+.views-view-grid .views-field-title a {
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: #00A499;
+    text-decoration: none;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+}
+
+.views-view-grid .views-field-title a:hover {
+    color: #007d75;
+}
+
+/* 7. Resumen o bajada en gris */
+.views-view-grid .views-field-body {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* 8. Botón «LEER MÁS» institucional */
+.views-view-grid .views-field-view-node {
+    margin-top: auto;
+}
+
+.views-view-grid .views-field-view-node a {
+    display: inline-block;
+    background-color: #00A499;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s ease;
+}
+
+.views-view-grid .views-field-view-node a:hover {
+    background-color: #00877e;
+}
+
+/* 9. Paginador centrado abajo */
+.pager {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 40px;
+    list-style: none;
+    padding: 0;
+}
+
+.pager__item a,
+.pager__item.is-active a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+.pager__item.is-active a {
+    background-color: #00A499;
+    border-color: #00A499;
+    color: #ffffff;
+}
+
+/* 10. Responsive: 2 columnas en tablet y 1 en celular */
+@media (max-width: 992px) {
+    .views-view-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .views-view-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* ==========================================================================
+   DETALLE DE ARTÍCULO / NOTICIA INDIVIDUAL (node--article.html.twig)
+   ========================================================================== */
+
+/* Contenedor principal de lectura editorial */
+.article-single-detail {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 10px 0 50px;
+}
+
+/* Enlace superior «Volver a Noticias» */
+.article-top-nav {
+    margin-bottom: 25px;
+}
+
+.article-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #00A499;
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.article-back-link:hover {
+    color: #007d75;
+    transform: translateX(-4px);
+}
+
+/* Encabezado editorial */
+.article-header {
+    margin-bottom: 24px;
+}
+
+.article-meta-badges {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.badge-tag-category {
+    background-color: #e6f6f5;
+    color: #00A499;
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 5px 14px;
+    border-radius: 20px;
+}
+
+.article-date-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #ea580c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.article-title {
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.25;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .article-title {
+        font-size: 1.75rem;
+    }
+}
+
+/* Imagen Destacada */
+.article-featured-media {
+    width: 100%;
+    max-height: 480px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 25px 0 35px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.article-featured-media img,
+.article-featured-media .field__item img {
+    width: 100%;
+    height: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Cuerpo de la noticia */
+.article-body-content {
+    font-family: var(--font-body, "Open Sans", sans-serif);
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: #334155;
+}
+
+.article-body-content p {
+    margin-bottom: 22px;
+}
+
+.article-body-content h2,
+.article-body-content h3 {
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    color: #00A499;
+    font-weight: 700;
+    margin: 35px 0 15px;
+}
+
+.article-body-content blockquote {
+    border-left: 4px solid #00A499;
+    background: #f8fafc;
+    padding: 18px 24px;
+    margin: 28px 0;
+    font-style: italic;
+    color: #475569;
+    border-radius: 0 8px 8px 0;
+}
+
+.article-body-content a {
+    color: #00A499;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.article-body-content a:hover {
+    color: #007d75;
+}
+
+/* Etiquetas (Tags) como pills estilizados */
+.article-tags-wrapper {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.article-tags-label {
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    font-weight: 700;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.article-tags-list .field--name-field-tags .field__items,
+.article-tags-list .field__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.article-tags-list .field--name-field-tags .field__label {
+    display: none;
+}
+
+.article-tags-list .field__item a {
+    display: inline-block;
+    padding: 5px 14px;
+    background: #f1f5f9;
+    color: #00A499;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.article-tags-list .field__item a:hover {
+    background: #00A499;
+    color: #ffffff;
+}
+
+/* Barra inferior de navegación */
+.article-footer-nav {
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Ocultar formulario de comentarios en noticias institucionales */
+.article-single-detail .field--name-comment,
+.article-single-detail .comment-form,
+.article-single-detail .node__comments,
+.article-single-detail #comment-form-wrapper {
+    display: none !important;
+}

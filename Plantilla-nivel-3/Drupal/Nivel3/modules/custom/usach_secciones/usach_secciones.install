@@ -1,0 +1,50 @@
+<?php
+
+/**
+ * @file
+ * Updates the optional sections configuration.
+ */
+
+/**
+ * Removes repeated copies of the bundled activity and partner examples.
+ */
+function usach_secciones_update_11001(): void {
+  $signature = static function (array $item): string {
+    $item = array_filter($item, static fn ($value): bool => $value !== '' && $value !== NULL);
+    ksort($item);
+    return serialize($item);
+  };
+
+  $manager = \Drupal::service('plugin.manager.block');
+  $examples = [];
+  foreach (['actividades', 'alianzas'] as $type) {
+    $id = 'usach_seccion:' . $type;
+    $defaults = $manager->createInstance($id)->defaultConfiguration()['items'];
+    $examples[$id] = array_fill_keys(array_map($signature, $defaults), TRUE);
+  }
+
+  $factory = \Drupal::configFactory();
+  foreach ($factory->listAll('block.block.') as $name) {
+    $config = $factory->getEditable($name);
+    $defaults = $examples[$config->get('plugin')] ?? NULL;
+    $items = $config->get('settings.items');
+    if ($defaults === NULL || !is_array($items)) {
+      continue;
+    }
+
+    $seen = [];
+    $clean = [];
+    foreach ($items as $item) {
+      $key = $signature($item);
+      if (isset($defaults[$key], $seen[$key])) {
+        continue;
+      }
+      $seen[$key] = TRUE;
+      $clean[] = $item;
+    }
+
+    if ($clean !== $items) {
+      $config->set('settings.items', $clean)->save();
+    }
+  }
+}
