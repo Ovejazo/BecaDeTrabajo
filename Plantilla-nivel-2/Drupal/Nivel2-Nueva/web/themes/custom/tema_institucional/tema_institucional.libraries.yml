@@ -1,7 +1,8 @@
+# Librería principal del tema: agrupa la hoja de estilos y los scripts globales
 global-styling:
   css:
     theme:
       css/style.css: {}
   js:
-    js/carousel.js: {}
-    js/accesibilidad.js: {}
+    js/carousel.js: {}       # Controles de navegación del carrusel principal
+    js/accesibilidad.js: {}  # Panel flotante y modos de accesibilidad web

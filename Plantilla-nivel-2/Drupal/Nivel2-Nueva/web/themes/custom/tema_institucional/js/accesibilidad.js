@@ -1,9 +1,11 @@
+// Panel flotante de accesibilidad web con persistencia en localStorage
 (function () {
   document.addEventListener("DOMContentLoaded", function () {
+    // Solo se activa si el bloque del botón está habilitado en Drupal
     const boton = document.querySelector(".boton-accesibilidad");
-    if (!boton) return; // Si el bloque está desactivado en Drupal, no hace nada
+    if (!boton) return;
 
-    // 1. Crear el panel flotante de opciones
+    // Construcción dinámica del panel desplegable de opciones
     const panel = document.createElement("div");
     panel.className = "panel-accesibilidad";
     panel.setAttribute("role", "dialog");
@@ -27,7 +29,7 @@
     `;
     document.body.appendChild(panel);
 
-    // 2. Cargar preferencias guardadas
+    // Restaura la escala de tipografía guardada previamente por el usuario
     let escalaTexto = parseInt(localStorage.getItem("acc_escala") || "100", 10);
     const aplicarEscala = () => {
       document.documentElement.style.fontSize = escalaTexto + "%";
@@ -35,6 +37,7 @@
     };
     if (escalaTexto !== 100) aplicarEscala();
 
+    // Restaura y gestiona los modos visuales (alto contraste, grises, enlaces, fuente)
     const botonesOpcion = panel.querySelectorAll(".panel-acc-opcion");
     botonesOpcion.forEach((btn) => {
       const clase = btn.dataset.clase;
@@ -49,7 +52,7 @@
       });
     });
 
-    // 3. Abrir / cerrar panel
+    // Apertura y cierre del panel al hacer clic en el botón flotante o la equis
     boton.addEventListener("click", () => {
       panel.classList.toggle("is-open");
     });
@@ -58,7 +61,7 @@
       panel.classList.remove("is-open");
     });
 
-    // 4. Botones A+ y A-
+    // Control del tamaño de fuente (rango permitido entre 80% y 130%)
     panel.querySelector("#acc-aumentar").addEventListener("click", () => {
       if (escalaTexto < 130) {
         escalaTexto += 10;
@@ -73,7 +76,7 @@
       }
     });
 
-    // 5. Restablecer todo
+    // Limpia todas las clases activas y borra las preferencias guardadas
     panel.querySelector("#acc-reset").addEventListener("click", () => {
       escalaTexto = 100;
       document.documentElement.style.fontSize = "";

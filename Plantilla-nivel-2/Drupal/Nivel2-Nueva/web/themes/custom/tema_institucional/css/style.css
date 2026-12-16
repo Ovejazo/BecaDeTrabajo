@@ -1,3 +1,4 @@
+/* Inicio sección: Base y fondo institucional */
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
 
 body {
@@ -6,11 +7,7 @@ body {
   padding: 0;
 }
 
-/* ======================================================
-   FONDO INSTITUCIONAL REPETITIVO (LEÓN + ONDAS EN SCROLL)
-   ====================================================== */
-
-/* Área de contenido que crece con la página */
+/* Fondo institucional del área de contenido principal con ondas repetitivas */
 .main-content {
   position: relative !important;
   overflow: hidden !important;
@@ -18,37 +15,31 @@ body {
   padding: 40px 0 80px 0 !important;
 }
 
-/* CAPA 2 (AL MEDIO): LA ONDA REPETIDA PASANDO POR ENCIMA */
+/* Ondas decorativas de fondo repetidas verticalmente a lo largo de la página */
 .main-content::after {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%; /* Abarca el 100% del alto total de la página */
+  height: 100%;
   background-image: url('../images/onda.svg');
-  background-repeat: repeat-y; /* Se repite hacia abajo */
+  background-repeat: repeat-y;
   background-position: top center;
-  background-size: 100% 1050px; /* Sincronizado: se repite al mismo ritmo de 1050px */
+  background-size: 100% 1050px;
   pointer-events: none;
-  z-index: 2; /* Pasa por encima del león */
+  z-index: 2;
 }
 
-/* CAPA 3 (HASTA ARRIBA): CONTENIDO CLICKABLE */
+/* Mantiene el contenido principal por encima de las ondas de fondo */
 .main-content .container {
   position: relative !important;
   z-index: 3 !important;
 }
 
-
-
-
-
-/* ======================================================
-   1. BARRA OSCURA DE CABECERA (FULL WIDTH)
-   ====================================================== */
+/* Inicio sección: Cabecera y menú principal */
 .site-header {
-  background-color: #2b3b42; /* Gris oscuro / grafito institucional */
+  background-color: #2b3b42;
   width: 100%;
   padding: 14px 0;
   position: relative;
@@ -62,27 +53,24 @@ body {
   padding: 0 25px;
 }
 
-/* Alinea Logo y Menú centrados con una separación cómoda */
+/* Alinea logo y menú horizontal centrados con separación uniforme */
 .header-inner,
 .header-inner .region-header {
   display: flex;
-  justify-content: center; /* Antes era space-between */
+  justify-content: center;
   align-items: center;
-  gap: 80px;               /* <-- Ajusta este número para juntarlos o separarlos más (ej: 60px o 90px) */
+  gap: 80px;
   width: 100%;
 }
-/* ======================================================
-   2. LOGO INSTITUCIONAL
-   ====================================================== */
+
+/* Logo institucional estándar en cabecera */
 .site-header .site-logo img {
   height: 48px;
   width: auto;
   display: block;
 }
 
-/* ======================================================
-   3. MENÚ HORIZONTAL CON BARRAS "|" Y EFECTO HOVER
-   ====================================================== */
+/* Menú de navegación principal horizontal con separadores verticales */
 .site-header ul.menu {
   display: flex;
   align-items: center;
@@ -91,7 +79,6 @@ body {
   padding: 0;
 }
 
-/* Cada ítem principal */
 .site-header ul.menu > li {
   position: relative;
   margin: 0;
@@ -100,7 +87,7 @@ body {
   align-items: center;
 }
 
-/* Separadores verticales "|" entre los enlaces */
+/* Separador "|" entre cada enlace del menú */
 .site-header ul.menu > li:not(:last-child)::after {
   content: "|";
   color: rgba(255, 255, 255, 0.45);
@@ -110,7 +97,6 @@ body {
   font-weight: 300;
 }
 
-/* 1. Todos los enlaces normales en color blanco */
 .site-header ul.menu > li > a {
   color: #ffffff !important;
   text-decoration: none;
@@ -122,15 +108,12 @@ body {
   white-space: nowrap;
 }
 
-/* 2. Al pasar el mouse por encima (HOVER), se pone NARANJA */
+/* Resaltado en naranja institucional al pasar el cursor */
 .site-header ul.menu > li > a:hover {
-  color: #e66400 !important; /* Naranja institucional */
+  color: #e66400 !important;
 }
 
-
-/* ======================================================
-   CARRUSEL HERO PRINCIPAL
-   ====================================================== */
+/* Inicio sección: Carrusel Hero (banner de portada) */
 .carrusel-hero {
   position: relative;
   width: 100%;
@@ -138,7 +121,7 @@ body {
   background-color: #1a202c;
 }
 
-/* Pista de deslizamiento horizontal con scroll-snap nativo */
+/* Pista horizontal deslizable con ajuste automático por diapositiva */
 .carrusel-hero .view-content,
 .carrusel-hero .views-view-unformatted {
   display: flex !important;
@@ -155,7 +138,6 @@ body {
   display: none !important;
 }
 
-/* Cada diapositiva ocupa el 100% */
 .carrusel-hero .views-row {
   position: relative !important;
   flex: 0 0 100% !important;
@@ -168,7 +150,6 @@ body {
   border-radius: 0 !important;
 }
 
-/* Imagen panorámica */
 .carrusel-hero .views-row img {
   width: 100% !important;
   height: 480px !important;
@@ -176,9 +157,7 @@ body {
   display: block !important;
 }
 
-/* ======================================================
-   CAJA TRANSLÚCIDA CON TEXTO (PEGADA A LA ESQUINA INFERIOR IZQUIERDA)
-   ====================================================== */
+/* Caja translúcida de título y bajada en la esquina inferior izquierda del carrusel */
 .carrusel-texto-box {
   position: absolute;
   bottom: 0 !important;
@@ -187,10 +166,10 @@ body {
   max-width: 560px !important;
   min-width: 320px !important;
   box-sizing: border-box !important;
-  background-color: rgba(43, 59, 66, 0.82) !important; /* Grafito oscuro translúcido */
+  background-color: rgba(43, 59, 66, 0.82) !important;
   backdrop-filter: blur(4px);
-  padding: 26px 40px 24px 55px !important; /* 55px a la izquierda para alejar el texto del borde */
-  border-radius: 0 18px 0 0 !important;   /* Solo redondeada la esquina superior derecha */
+  padding: 26px 40px 24px 55px !important;
+  border-radius: 0 18px 0 0 !important;
   color: #ffffff !important;
   box-shadow: 4px -2px 15px rgba(0, 0, 0, 0.25);
   z-index: 10;
@@ -214,7 +193,7 @@ body {
   margin: 0 !important;
 }
 
-/* Adaptación para celulares (en pantallas chicas ocupa todo el ancho inferior) */
+/* Versión móvil de la caja de texto del carrusel */
 @media (max-width: 768px) {
   .carrusel-texto-box {
     width: 100% !important;
@@ -230,9 +209,7 @@ body {
   }
 }
 
-/* ======================================================
-   FLECHAS DE NAVEGACIÓN < y >
-   ====================================================== */
+/* Flechas laterales de navegación del carrusel */
 .carrusel-btn {
   position: absolute;
   top: 50%;
@@ -263,9 +240,7 @@ body {
   right: 10px;
 }
 
-/* ======================================================
-   PUNTITOS DE NAVEGACIÓN INFERIORES
-   ====================================================== */
+/* Puntos indicadores inferiores del carrusel */
 .carrusel-dots {
   position: absolute;
   bottom: 22px;
@@ -286,17 +261,13 @@ body {
   transition: all 0.2s ease;
 }
 
-/* El puntito activo es oscuro como en la foto */
 .carrusel-dot.is-active {
   background-color: #2b3b42;
   opacity: 1;
   transform: scale(1.15);
 }
 
-
-/* ======================================================
-   TÍTULO DE NOTICIAS CON CÍRCULO NARANJA Y LÍNEA CONECTORA
-   ====================================================== */
+/* Inicio sección: Noticias (portada) */
 .titulo-noticias-decorado,
 .bloque-noticias-home .view-header h2 {
   position: relative !important;
@@ -304,15 +275,15 @@ body {
   align-items: center !important;
   font-size: 1.45rem !important;
   font-weight: 700 !important;
-  color: #2b3b42 !important; /* Gris grafito oscuro */
+  color: #2b3b42 !important;
   letter-spacing: 2.5px !important;
   text-transform: uppercase !important;
   margin: 0 0 35px 0 !important;
-  padding-left: 95px !important; /* Deja el espacio exacto para el círculo y la línea */
+  padding-left: 95px !important;
   line-height: 1 !important;
 }
 
-/* 1. Círculo naranja exterior con el puntito oscuro en el centro */
+/* Círculo naranja con punto central oscuro */
 .titulo-noticias-decorado::before,
 .bloque-noticias-home .view-header h2::before {
   content: "";
@@ -327,7 +298,7 @@ body {
   box-shadow: 0 2px 6px rgba(230, 100, 0, 0.35);
 }
 
-/* 2. Línea gris conectora */
+/* Línea horizontal conectora entre el círculo y el título */
 .titulo-noticias-decorado::after,
 .bloque-noticias-home .view-header h2::after {
   content: "";
@@ -340,10 +311,6 @@ body {
   background-color: #94a3b8;
 }
 
-/* ======================================================
-   SECCIÓN DE NOTICIAS (PORTADA)
-   ====================================================== */
-
 .bloque-noticias-home {
   max-width: 1380px;
   margin: 70px auto;
@@ -351,7 +318,6 @@ body {
   box-sizing: border-box;
 }
 
-/* 1. TÍTULO CON CÍRCULO NARANJA Y LÍNEA CONECTORA */
 .bloque-noticias-home h2,
 .bloque-noticias-home .block-title {
   position: relative;
@@ -363,11 +329,10 @@ body {
   letter-spacing: 2px !important;
   text-transform: uppercase;
   margin: 0 0 35px 0 !important;
-  padding: 0 0 0 85px !important; /* Espacio para el círculo y la línea */
+  padding: 0 0 0 85px !important;
   border: none !important;
 }
 
-/* El círculo naranja con punto central */
 .bloque-noticias-home h2::before,
 .bloque-noticias-home .block-title::before {
   content: "";
@@ -381,7 +346,6 @@ body {
   background: radial-gradient(circle at center, #2b3b42 3px, #e66400 3.5px);
 }
 
-/* La línea horizontal conectora hacia la palabra NOTICIAS */
 .bloque-noticias-home h2::after,
 .bloque-noticias-home .block-title::after {
   content: "";
@@ -394,7 +358,7 @@ body {
   background-color: #94a3b8;
 }
 
-/* 2. CUADRÍCULA DE 3 TARJETAS */
+/* Cuadrícula de tres tarjetas de noticias */
 .bloque-noticias-home .view-content,
 .bloque-noticias-home .views-view-unformatted {
   display: grid !important;
@@ -404,7 +368,6 @@ body {
   align-items: stretch !important;
 }
 
-/* Cada tarjeta individual */
 .bloque-noticias-home .views-row {
   display: flex !important;
   flex-direction: column !important;
@@ -421,7 +384,6 @@ body {
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12) !important;
 }
 
-/* 3. IMAGEN SUPERIOR */
 .bloque-noticias-home .views-row img {
   width: 100% !important;
   height: 220px !important;
@@ -431,13 +393,13 @@ body {
   border-radius: 0 !important;
 }
 
-/* 4. CAJA DEL TÍTULO (POR DEFECTO OSCURA: TARJETAS 1 Y 3) */
+/* Caja de texto inferior (oscura por defecto en tarjetas 1 y 3) */
 .bloque-noticias-home .views-row .views-field-title {
   flex-grow: 1;
   display: flex;
   align-items: center;
   padding: 22px 20px;
-  background-color: #333f48; /* Fondo grafito oscuro institucional */
+  background-color: #333f48;
   margin: 0 !important;
   box-sizing: border-box;
 }
@@ -453,7 +415,7 @@ body {
   gap: 10px;
 }
 
-/* Flechita / triángulo naranja "▶" */
+/* Indicador triangular naranja antes del titular */
 .bloque-noticias-home .views-row .views-field-title a::before {
   content: "▶";
   color: #e66400;
@@ -462,7 +424,7 @@ body {
   flex-shrink: 0;
 }
 
-/* 5. TARJETA CENTRAL EN BLANCO CON TEXTO OSCURO */
+/* Tarjeta central con fondo blanco y texto oscuro */
 .bloque-noticias-home .views-row:nth-child(2) .views-field-title {
   background-color: #ffffff !important;
   border-top: 1px solid #f1f5f9;
@@ -472,7 +434,7 @@ body {
   color: #2b3b42 !important;
 }
 
-/* 6. BOTÓN CENTRADO "+ VER MÁS" */
+/* Botón centrado Ver Más */
 .bloque-noticias-home .more-link {
   text-align: center !important;
   margin-top: 45px !important;
@@ -497,18 +459,16 @@ body {
   box-shadow: 0 6px 20px rgba(230, 100, 0, 0.45) !important;
 }
 
-/* ======================================================
-   BOTÓN FLOTANTE DE ACCESIBILIDAD (DERECHA)
-   ====================================================== */
+/* Inicio sección: Botón flotante de accesibilidad */
 .boton-accesibilidad {
   position: fixed;
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  background-color: #e66400; /* Fondo naranja */
+  background-color: #e66400;
   width: 52px;
   height: 52px;
-  border-radius: 10px 0 0 10px; /* Redondeado a la izquierda */
+  border-radius: 10px 0 0 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -523,39 +483,19 @@ body {
   transform: translateY(-50%) translateX(-4px);
 }
 
-/* El círculo blanco de fondo */
 .circulo-blanco-accesibilidad {
   width: 34px;
   height: 34px;
-  background-color: #ffffff; /* Círculo blanco sólido */
+  background-color: #ffffff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ======================================================
-   FOOTER INSTITUCIONAL (PIE DE PÁGINA)
-   ====================================================== */
+/* Inicio sección: Footer y redes sociales */
 .site-footer {
-  background-color: #333f48 !important; /* Grafito oscuro institucional */
+  background-color: #333f48 !important;
   color: #ffffff !important;
   padding: 60px 0 45px 0 !important;
   text-align: center !important;
@@ -569,7 +509,6 @@ body {
   padding: 0 25px !important;
 }
 
-/* Separación ordenada entre las 4 filas */
 .site-footer .region-footer > .block,
 .site-footer .block {
   margin-bottom: 35px !important;
@@ -580,7 +519,7 @@ body {
   margin-bottom: 0 !important;
 }
 
-/* 1. INFORMACIÓN DE CONTACTO */
+/* Información de contacto del pie de página */
 .footer-info-titulo {
   font-size: 1.25rem !important;
   font-weight: 600 !important;
@@ -603,14 +542,11 @@ body {
 }
 
 .footer-info-email a:hover {
-  color: #e66400 !important; /* Naranja institucional en hover */
+  color: #e66400 !important;
 }
 
-/* ======================================================
-   2. MENÚ DE REDES SOCIALES (PROTEGIENDO ADMIN DE DRUPAL)
-   ====================================================== */
-
-/* 1. Aseguramos que las herramientas de Drupal (lapicito) NO se deformen */
+/* Menú de redes sociales del footer (iconos SVG mediante mask) */
+/* Restaura estilos de los enlaces contextuales de administración de Drupal */
 .site-footer .contextual,
 .site-footer .contextual-links,
 .site-footer .contextual-links a {
@@ -622,7 +558,6 @@ body {
   -webkit-mask: none !important;
 }
 
-/* 2. Contenedor de los 4 iconos centrados */
 .site-footer .menu--redes-sociales > ul.menu {
   display: flex !important;
   justify-content: center !important;
@@ -640,42 +575,41 @@ body {
   align-items: center !important;
 }
 
-/* 3. Estilo base de los 4 iconos vectoriales */
 .site-footer .menu--redes-sociales > ul.menu > li > a {
   display: inline-block !important;
   width: 24px !important;
   height: 24px !important;
-  font-size: 0 !important; /* Oculta el texto */
-  background-color: #ffffff !important; /* Color blanco */
+  font-size: 0 !important;
+  background-color: #ffffff !important;
   transition: transform 0.2s ease, background-color 0.2s ease !important;
   cursor: pointer !important;
 }
 
 .site-footer .menu--redes-sociales > ul.menu > li > a:hover {
-  background-color: #e66400 !important; /* Naranja en hover */
+  background-color: #e66400 !important;
   transform: translateY(-3px) scale(1.15) !important;
 }
 
-/* 1. FACEBOOK: Letra 'f' limpia naranja */
+/* Icono Facebook */
 .site-footer .menu--redes-sociales > ul.menu > li:nth-child(1) > a {
   background-color: #e66400 !important;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'/%3E%3C/svg%3E") no-repeat center / contain !important;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'/%3E%3C/svg%3E") no-repeat center / contain !important;
 }
 
-/* 2. YOUTUBE */
+/* Icono YouTube */
 .site-footer .menu--redes-sociales > ul.menu > li:nth-child(2) > a {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.26 5 12 5 12 5s-6.26 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77A26.5 26.5 0 0 0 2 12a26.5 26.5 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.74 19 12 19 12 19s6.26 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.5 26.5 0 0 0 22 12a26.5 26.5 0 0 0-.42-4.81zM9.75 14.5v-5l4.5 2.5-4.5 2.5z'/%3E%3C/svg%3E") no-repeat center / contain !important;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.26 5 12 5 12 5s-6.26 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77A26.5 26.5 0 0 0 2 12a26.5 26.5 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.74 19 12 19 12 19s6.26 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.5 26.5 0 0 0 22 12a26.5 26.5 0 0 0-.42-4.81zM9.75 14.5v-5l4.5 2.5-4.5 2.5z'/%3E%3C/svg%3E") no-repeat center / contain !important;
 }
 
-/* 3. INSTAGRAM */
+/* Icono Instagram */
 .site-footer .menu--redes-sociales > ul.menu > li:nth-child(3) > a {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z'/%3E%3C/svg%3E") no-repeat center / contain !important;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z'/%3E%3C/svg%3E") no-repeat center / contain !important;
 }
 
-/* 4. TIKTOK */
+/* Icono TikTok */
 .site-footer .menu--redes-sociales > ul.menu > li:nth-child(4) > a {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.68 6.34 6.34 0 0 0 9.34 22a6.34 6.34 0 0 0 6.34-6.32V8.75a8.16 8.16 0 0 0 4.91 1.64v-3.7z'/%3E%3C/svg%3E") no-repeat center / contain !important;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.68 6.34 6.34 0 0 0 9.34 22a6.34 6.34 0 0 0 6.34-6.32V8.75a8.16 8.16 0 0 0 4.91 1.64v-3.7z'/%3E%3C/svg%3E") no-repeat center / contain !important;
@@ -683,9 +617,7 @@ body {
 
 
 
-/* ======================================================
-   SECCIÓN DE DESTACADOS (PORTADA)
-   ====================================================== */
+/* Inicio sección: Destacados (portada) */
 .bloque-destacados-home {
   max-width: 1380px;
   margin: 70px auto;
@@ -693,7 +625,6 @@ body {
   box-sizing: border-box;
 }
 
-/* 1. TÍTULO CON CÍRCULO AZUL Y LÍNEA CONECTORA */
 .titulo-destacados-decorado,
 .bloque-destacados-home .view-header h2 {
   position: relative !important;
@@ -724,7 +655,6 @@ body {
   box-shadow: 0 2px 6px rgba(30, 123, 184, 0.35);
 }
 
-/* Línea gris conectora */
 .titulo-destacados-decorado::after,
 .bloque-destacados-home .view-header h2::after {
   content: "";
@@ -737,7 +667,7 @@ body {
   background-color: #94a3b8;
 }
 
-/* 2. CUADRÍCULA DE 3 AFICHES CUADRADOS */
+/* Cuadrícula de tres afiches cuadrados */
 .bloque-destacados-home .view-content {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
@@ -745,9 +675,8 @@ body {
   width: 100% !important;
 }
 
-/* Cada tarjeta de afiche */
 .bloque-destacados-home .views-row {
-  aspect-ratio: 1 / 1 !important; /* Mantiene el formato cuadrado exacto */
+  aspect-ratio: 1 / 1 !important;
   border-radius: 12px !important;
   overflow: hidden !important;
   background-color: #ffffff !important;
@@ -762,7 +691,6 @@ body {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18) !important;
 }
 
-/* Hace que el enlace y la imagen llenen el 100% del cuadrado */
 .bloque-destacados-home .views-row .views-field,
 .bloque-destacados-home .views-row .field-content,
 .bloque-destacados-home .views-row a {
@@ -774,11 +702,11 @@ body {
 .bloque-destacados-home .views-row img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important; /* Rellena el cuadrado sin deformarse */
+  object-fit: cover !important;
   display: block !important;
 }
 
-/* 3. BOTÓN CENTRADO "+ VER MÁS" (Idéntico al de Noticias) */
+/* Botón centrado Ver Más */
 .bloque-destacados-home .more-link {
   text-align: center !important;
   margin-top: 45px !important;
@@ -803,26 +731,20 @@ body {
   box-shadow: 0 6px 20px rgba(230, 100, 0, 0.45) !important;
 }
 
-/* Adaptación para celulares */
 @media (max-width: 768px) {
   .bloque-destacados-home .view-content {
     grid-template-columns: 1fr !important;
   }
 }
 
-
-/* ======================================================
-   SECCIÓN DE GALERÍA (PORTADA)
-   ====================================================== */
-/* 1. Un poco más angosto para que las tarjetas se vean más estilizadas */
+/* Inicio sección: Galería (portada) */
 .bloque-galeria-home {
-  max-width: 1150px; /* Antes era 1380px */
+  max-width: 1150px;
   margin: 70px auto;
   padding: 0 25px;
   box-sizing: border-box;
 }
 
-/* 1. TÍTULO CON CÍRCULO GRIS AZULADO Y LÍNEA CONECTORA */
 .titulo-galeria-decorado,
 .bloque-galeria-home .view-header h2 {
   position: relative !important;
@@ -853,7 +775,6 @@ body {
   box-shadow: 0 2px 6px rgba(130, 150, 171, 0.35);
 }
 
-/* Línea gris conectora */
 .titulo-galeria-decorado::after,
 .bloque-galeria-home .view-header h2::after {
   content: "";
@@ -866,7 +787,7 @@ body {
   background-color: #94a3b8;
 }
 
-/* 2. CUADRÍCULA DE 3 TARJETAS */
+/* Cuadrícula de tres tarjetas (patrón: blanca, oscura, oscura) */
 .bloque-galeria-home .view-content {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
@@ -875,7 +796,6 @@ body {
   align-items: stretch !important;
 }
 
-/* Tarjeta base (Tarjetas 2 y 3: marco y fondo oscuro) */
 .bloque-galeria-home .views-row {
   display: flex !important;
   flex-direction: column !important;
@@ -894,17 +814,14 @@ body {
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16) !important;
 }
 
-/* Imagen superior con altura fija y compacta */
-/* 2. Fotos un poco más altas (alargadas como en el ejemplo) */
 .bloque-galeria-home .views-row img {
   width: 100% !important;
-  height: 360px !important; /* Antes era 280px */
+  height: 360px !important;
   object-fit: cover !important;
   display: block !important;
   border-radius: 7px 7px 0 0 !important;
 }
 
-/* Caja de texto inferior (Tarjetas 2 y 3: texto blanco) */
 .bloque-galeria-home .views-row .views-field-title {
   flex-grow: 1 !important;
   display: flex !important;
@@ -921,20 +838,19 @@ body {
   text-decoration: none !important;
 }
 
-/* 3. TARJETA 1 (BLANCA): Borde fino gris + sombra más definida */
+/* Primera tarjeta con fondo blanco, contorno gris sutil y sombra */
 .bloque-galeria-home .views-row:nth-child(1) {
   background-color: #ffffff !important;
-  border: 1px solid #d1d9e0 !important; /* Delimita la caja blanca */
-  padding: 3px !important;              /* Mantiene el marquito blanco alrededor de la foto */
+  border: 1px solid #d1d9e0 !important;
+  padding: 3px !important;
   box-sizing: border-box !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15) !important; /* Sombreado más visible */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15) !important;
 }
 
 .bloque-galeria-home .views-row:nth-child(1) .views-field-title a {
   color: #2b3b42 !important;
 }
 
-/* 3. BOTÓN CENTRADO "+ VER MÁS" */
 .bloque-galeria-home .more-link {
   text-align: center !important;
   margin-top: 45px !important;
@@ -959,16 +875,13 @@ body {
   box-shadow: 0 6px 20px rgba(230, 100, 0, 0.45) !important;
 }
 
-/* Adaptación para celulares */
 @media (max-width: 768px) {
   .bloque-galeria-home .view-content {
     grid-template-columns: 1fr !important;
   }
 }
 
-/* ======================================================
-   SECCIÓN DE VIDEOS (PORTADA)
-   ====================================================== */
+/* Inicio sección: Videos (portada) */
 .bloque-videos-home {
   max-width: 1150px;
   margin: 70px auto;
@@ -976,7 +889,6 @@ body {
   box-sizing: border-box;
 }
 
-/* 1. TÍTULO CON CÍRCULO MORADO Y LÍNEA CONECTORA */
 .titulo-videos-decorado,
 .bloque-videos-home .view-header h2 {
   position: relative !important;
@@ -1007,7 +919,6 @@ body {
   box-shadow: 0 2px 6px rgba(131, 60, 140, 0.35);
 }
 
-/* Línea gris conectora */
 .titulo-videos-decorado::after,
 .bloque-videos-home .view-header h2::after {
   content: "";
@@ -1020,7 +931,6 @@ body {
   background-color: #94a3b8;
 }
 
-/* 2. CUADRÍCULA DE 3 VIDEOS */
 .bloque-videos-home .view-content {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
@@ -1029,7 +939,6 @@ body {
   align-items: stretch !important;
 }
 
-/* Tarjeta base (Tarjetas 1 y 3: oscuras) */
 .bloque-videos-home .views-row {
   display: flex !important;
   flex-direction: column !important;
@@ -1048,7 +957,7 @@ body {
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18) !important;
 }
 
-/* Reproductor / iframe de YouTube adaptado a la parte superior */
+/* Reproductor iframe de YouTube */
 .bloque-videos-home .views-row iframe {
   width: 100% !important;
   height: 220px !important;
@@ -1057,12 +966,10 @@ body {
   border-radius: 7px 7px 0 0 !important;
 }
 
-/* Ocultar etiquetas o títulos internos extra del medio si Drupal los imprime */
 .bloque-videos-home .field--name-field-media-oembed-video .field__label {
   display: none !important;
 }
 
-/* Caja de texto inferior (Tarjetas 1 y 3: texto blanco) */
 .bloque-videos-home .views-row .views-field-title {
   flex-grow: 1 !important;
   display: flex !important;
@@ -1079,7 +986,7 @@ body {
   text-decoration: none !important;
 }
 
-/* TARJETA 2 (CENTRAL): Fondo blanco, borde gris fino, sombra y texto oscuro */
+/* Tarjeta central en blanco con texto oscuro */
 .bloque-videos-home .views-row:nth-child(2) {
   background-color: #ffffff !important;
   border: 1px solid #d1d9e0 !important;
@@ -1092,7 +999,6 @@ body {
   color: #2b3b42 !important;
 }
 
-/* 3. BOTÓN CENTRADO "+ VER MÁS" (Con el signo "+" en gris oscuro) */
 .bloque-videos-home .more-link {
   text-align: center !important;
   margin-top: 45px !important;
@@ -1114,6 +1020,7 @@ body {
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
+/* Signo "+" en gris oscuro antepuesto al texto Ver Más */
 .bloque-videos-home .more-link a::before {
   content: "+";
   color: #2b3b42 !important;
@@ -1128,17 +1035,13 @@ body {
   box-shadow: 0 6px 20px rgba(230, 100, 0, 0.45) !important;
 }
 
-/* Adaptación para celulares */
 @media (max-width: 768px) {
   .bloque-videos-home .view-content {
     grid-template-columns: 1fr !important;
   }
 }
 
-
-/* ======================================================
-   SECCIÓN DE BIBLIOTECA DIGITAL (PORTADA)
-   ====================================================== */
+/* Inicio sección: Biblioteca Digital (portada) */
 .bloque-biblioteca-home {
   max-width: 1150px;
   margin: 70px auto;
@@ -1146,7 +1049,6 @@ body {
   box-sizing: border-box;
 }
 
-/* 1. TÍTULO CON CÍRCULO NARANJA Y LÍNEA CONECTORA */
 .titulo-biblioteca-decorado,
 .bloque-biblioteca-home .view-header h2 {
   position: relative !important;
@@ -1188,7 +1090,6 @@ body {
   background-color: #94a3b8;
 }
 
-/* 2. CUADRÍCULA DE 3 COLUMNAS x 2 FILAS */
 .bloque-biblioteca-home .view-content {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
@@ -1209,7 +1110,7 @@ body {
   display: flex !important;
 }
 
-/* 3. TARJETA RECTANGULAR CON BORDE NARANJA FINO */
+/* Tarjeta rectangular con borde naranja fino y efecto de elevación en hover */
 .biblioteca-card {
   display: flex !important;
   align-items: center !important;
@@ -1219,21 +1120,19 @@ body {
   padding: 18px 22px !important;
   box-sizing: border-box !important;
   background: linear-gradient(135deg, #f9fafb 0%, #f1f3f5 100%) !important;
-  border: 1.5px solid #e66400 !important; /* Contorno naranja fino */
+  border: 1.5px solid #e66400 !important;
   border-radius: 14px !important;
   text-decoration: none !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
   transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease !important;
 }
 
-/* Efecto hover (como la tarjeta central de abajo en tu ejemplo) */
 .biblioteca-card:hover {
   transform: translateY(-4px) !important;
   background: linear-gradient(180deg, #ffffff 65%, #e2e8f0 100%) !important;
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16) !important;
 }
 
-/* Icono a la izquierda */
 .biblioteca-icono {
   flex-shrink: 0 !important;
   width: 38px !important;
@@ -1250,7 +1149,6 @@ body {
   display: block !important;
 }
 
-/* Bloque de textos a la derecha */
 .biblioteca-texto {
   display: flex !important;
   flex-direction: column !important;
@@ -1259,7 +1157,7 @@ body {
 }
 
 .biblioteca-titulo {
-  color: #e66400 !important; /* Título naranja en mayúsculas */
+  color: #e66400 !important;
   font-size: 1rem !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
@@ -1268,13 +1166,12 @@ body {
 }
 
 .biblioteca-bajada {
-  color: #2b3b42 !important; /* Subtítulo gris oscuro */
+  color: #2b3b42 !important;
   font-size: 0.85rem !important;
   font-weight: 400 !important;
   line-height: 1.35 !important;
 }
 
-/* Adaptación para tablets y celulares */
 @media (max-width: 992px) {
   .bloque-biblioteca-home .view-content {
     grid-template-columns: repeat(2, 1fr) !important;
@@ -1287,9 +1184,7 @@ body {
   }
 }
 
-/* ======================================================
-   SECCIÓN DE PREGUNTAS FRECUENTES (ACORDEÓN DESPLEGABLE)
-   ====================================================== */
+/* Inicio sección: Preguntas Frecuentes (FAQ) */
 .bloque-faq-home {
   max-width: 1150px;
   margin: 70px auto;
@@ -1297,7 +1192,6 @@ body {
   box-sizing: border-box;
 }
 
-/* 1. TÍTULO CON CÍRCULO NARANJA Y LÍNEA CONECTORA */
 .titulo-faq-decorado,
 .bloque-faq-home .view-header h2 {
   position: relative !important;
@@ -1339,7 +1233,6 @@ body {
   background-color: #94a3b8;
 }
 
-/* 2. LISTA VERTICAL DE PREGUNTAS */
 .bloque-faq-home .view-content {
   display: flex !important;
   flex-direction: column !important;
@@ -1353,10 +1246,10 @@ body {
   width: 100% !important;
 }
 
-/* Contenedor de cada acordeón (al abrirse muestra el fondo durazno suave) */
+/* Contenedor de cada pregunta; al expandirse muestra el fondo cálido de respuesta */
 .faq-item {
   width: 100% !important;
-  background-color: #fdf0e8 !important; /* Fondo cálido suave de la respuesta */
+  background-color: #fdf0e8 !important;
   border-radius: 10px !important;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08) !important;
   border: 1px solid #e2e8f0 !important;
@@ -1368,7 +1261,7 @@ body {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12) !important;
 }
 
-/* Barra superior blanca con franja naranja a la izquierda */
+/* Barra clickable superior con franja lateral naranja */
 .faq-pregunta {
   list-style: none !important;
   display: flex !important;
@@ -1376,7 +1269,7 @@ body {
   align-items: center !important;
   gap: 20px !important;
   background-color: #ffffff !important;
-  border-left: 12px solid #e66400 !important; /* Franja gruesa naranja izquierda */
+  border-left: 12px solid #e66400 !important;
   border-radius: 9px !important;
   padding: 18px 24px 18px 34px !important;
   cursor: pointer !important;
@@ -1385,7 +1278,6 @@ body {
   transition: background-color 0.2s ease !important;
 }
 
-/* Ocultar el triangulito nativo del navegador */
 .faq-pregunta::-webkit-details-marker {
   display: none !important;
 }
@@ -1402,7 +1294,7 @@ body {
   text-align: left !important;
 }
 
-/* Botón circular naranja con "+" (cerrado) y "−" (abierto) */
+/* Indicador circular que alterna entre "+" (cerrado) y "−" (abierto) */
 .faq-icono {
   flex-shrink: 0 !important;
   width: 28px !important;
@@ -1423,12 +1315,10 @@ body {
   line-height: 1 !important;
 }
 
-/* Cuando la pregunta se abre, cambia automáticamente a signo menos "−" */
 .faq-item[open] .faq-icono::after {
   content: "−";
 }
 
-/* Caja de la respuesta desplegada */
 .faq-respuesta {
   padding: 22px 45px 24px 46px !important;
   color: #2b3b42 !important;
@@ -1445,9 +1335,7 @@ body {
   margin-bottom: 0 !important;
 }
 
-/* ======================================================
-   SECCIÓN DE INDICADORES (4 TARJETAS CON ONDAS SUPERIORES)
-   ====================================================== */
+/* Inicio sección: Indicadores (portada) */
 .bloque-indicadores-home {
   max-width: 1150px;
   margin: 70px auto;
@@ -1455,7 +1343,6 @@ body {
   box-sizing: border-box;
 }
 
-/* 1. TÍTULO CON CÍRCULO NARANJA Y LÍNEA CONECTORA */
 .titulo-indicadores-decorado,
 .bloque-indicadores-home .view-header h2 {
   position: relative !important;
@@ -1497,12 +1384,11 @@ body {
   background-color: #94a3b8;
 }
 
-/* 1. Reducimos el ancho total del grupo de 4 tarjetas para hacerlas más angostas */
 .bloque-indicadores-home .view-content {
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
   gap: 24px !important;
-  max-width: 710px !important; /* Antes era 880px */
+  max-width: 710px !important;
   margin: 0 auto !important;
   align-items: stretch !important;
 }
@@ -1516,12 +1402,10 @@ body {
   padding: 0 !important;
 }
 
-/* 3. TARJETA BASE + ONDAS CONCÉNTRICAS ARRIBA */
-/* 2. Las hacemos ligeramente más altas y con padding lateral un poco más ajustado */
 .indicador-card {
   position: relative !important;
   width: 100% !important;
-  min-height: 335px !important; /* Antes era 295px */
+  min-height: 335px !important;
   padding: 56px 18px 28px 18px !important;
   box-sizing: border-box !important;
   border-radius: 12px !important;
@@ -1537,16 +1421,15 @@ body {
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.2) !important;
 }
 
-/* Diseño de ondas concéntricas en la parte superior central de cada tarjeta */
-/* 3. Ajustamos el tamaño de las ondas a la nueva tarjeta más angosta */
+/* Ondas concéntricas decorativas en la parte superior central de cada tarjeta */
 .indicador-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 110px;  /* Antes era 130px */
-  height: 50px;  /* Antes era 62px */
+  width: 110px;
+  height: 50px;
   border-radius: 0 0 110px 110px;
   background: repeating-radial-gradient(
     circle at 50% 0%,
@@ -1558,7 +1441,6 @@ body {
   pointer-events: none;
 }
 
-/* Número grande superior */
 .indicador-numero {
   font-size: 3.1rem !important;
   font-weight: 700 !important;
@@ -1569,7 +1451,6 @@ body {
   letter-spacing: 1px !important;
 }
 
-/* Descripción inferior */
 .indicador-texto,
 .indicador-texto p {
   font-size: 0.9rem !important;
@@ -1579,32 +1460,27 @@ body {
   margin: 0 !important;
 }
 
-/* 4. LOS 4 COLORES CON DEGRADADO Y BORDE (NARANJA, GRAFITO, MORADO, AZUL) */
-/* Tarjeta 1: Naranja */
+/* Paleta de degradados por tarjeta (naranja, grafito, morado y azul) */
 .bloque-indicadores-home .views-row:nth-child(4n + 1) .indicador-card {
   background: linear-gradient(180deg, #e28052 0%, #c85627 100%) !important;
   border: 4px solid #e06d38 !important;
 }
 
-/* Tarjeta 2: Gris grafito */
 .bloque-indicadores-home .views-row:nth-child(4n + 2) .indicador-card {
   background: linear-gradient(180deg, #54626f 0%, #2f3c46 100%) !important;
   border: 4px solid #333f48 !important;
 }
 
-/* Tarjeta 3: Morado */
 .bloque-indicadores-home .views-row:nth-child(4n + 3) .indicador-card {
   background: linear-gradient(180deg, #b067c0 0%, #7d2f91 100%) !important;
   border: 4px solid #8c3c9e !important;
 }
 
-/* Tarjeta 4: Azul celeste */
 .bloque-indicadores-home .views-row:nth-child(4n + 4) .indicador-card {
   background: linear-gradient(180deg, #43a3e2 0%, #0f78bd 100%) !important;
   border: 4px solid #1685cc !important;
 }
 
-/* Adaptación para tablets y celulares */
 @media (max-width: 900px) {
   .bloque-indicadores-home .view-content {
     grid-template-columns: repeat(2, 1fr) !important;
@@ -1617,9 +1493,7 @@ body {
   }
 }
 
-/* ======================================================
-   FILA HORIZONTAL DE LOGOS INSTITUCIONALES EN EL FOOTER
-   ====================================================== */
+/* Inicio sección: Logos institucionales del footer */
 .footer-logos-fila {
   display: flex !important;
   justify-content: center !important;
@@ -1674,9 +1548,7 @@ body {
   }
 }
 
-/* ======================================================
-   LOGO CIRCULAR + NOMBRE DEL DEPTO EN LA CABECERA
-   ====================================================== */
+/* Inicio sección: Logo circular y departamento en cabecera */
 .header-logo-dpto {
   display: flex !important;
   align-items: center !important;
@@ -1710,10 +1582,7 @@ body {
   text-decoration: none !important;
 }
 
-
-/* ======================================================
-   PANEL DESPLEGABLE DE ACCESIBILIDAD Y MODOS ACTIVOS
-   ====================================================== */
+/* Inicio sección: Panel y modos de accesibilidad */
 .panel-accesibilidad {
   position: fixed;
   right: 60px;
@@ -1799,8 +1668,7 @@ body {
   color: #475569 !important;
 }
 
-/* --- EFECTOS DE LOS MODOS DE ACCESIBILIDAD --- */
-/* 1. Escala de grises */
+/* Modos visuales activados desde el panel de accesibilidad */
 body.acc-escala-grises .site-header,
 body.acc-escala-grises .seccion-hero,
 body.acc-escala-grises .main-content,
@@ -1808,20 +1676,17 @@ body.acc-escala-grises .site-footer {
   filter: grayscale(100%) !important;
 }
 
-/* 2. Subrayar todos los enlaces */
 body.acc-subrayar-enlaces a {
   text-decoration: underline !important;
   text-underline-offset: 3px !important;
 }
 
-/* 3. Fuente legible */
 body.acc-fuente-legible,
 body.acc-fuente-legible * {
   font-family: Arial, Verdana, sans-serif !important;
   letter-spacing: 0.6px !important;
 }
 
-/* 4. Alto contraste */
 body.acc-alto-contraste,
 body.acc-alto-contraste .main-content,
 body.acc-alto-contraste .site-header,
@@ -1848,11 +1713,7 @@ body.acc-alto-contraste .indicador-card {
   border: 2px solid #ffff00 !important;
 }
 
-
-
-/* ======================================================
-   LAYOUT 2 COLUMNAS + SUBMENÚ LATERAL EN PÁGINAS INTERNAS
-   ====================================================== */
+/* Inicio sección: Páginas internas y submenú lateral */
 .layout-con-sidebar {
   display: grid !important;
   grid-template-columns: 260px 1fr !important;
@@ -1864,7 +1725,6 @@ body.acc-alto-contraste .indicador-card {
   box-sizing: border-box !important;
 }
 
-/* Lista vertical del submenú izquierdo */
 .sidebar-izquierda ul.menu {
   list-style: none !important;
   margin: 10px 0 0 0 !important;
@@ -1878,7 +1738,7 @@ body.acc-alto-contraste .indicador-card {
   padding: 0 !important;
 }
 
-/* Enlace con puntito gris a la izquierda y línea naranja abajo */
+/* Enlace del submenú lateral con viñeta circular y divisor naranja */
 .sidebar-izquierda ul.menu li a {
   position: relative !important;
   display: block !important;
@@ -1887,11 +1747,10 @@ body.acc-alto-contraste .indicador-card {
   font-size: 0.95rem !important;
   font-weight: 400 !important;
   text-decoration: none !important;
-  border-bottom: 1px solid rgba(230, 100, 0, 0.55) !important; /* Línea fina naranja */
+  border-bottom: 1px solid rgba(230, 100, 0, 0.55) !important;
   transition: color 0.2s ease, padding-left 0.2s ease !important;
 }
 
-/* Puntito circular gris a la izquierda */
 .sidebar-izquierda ul.menu li a::before {
   content: "";
   position: absolute;
@@ -1905,7 +1764,6 @@ body.acc-alto-contraste .indicador-card {
   transition: background-color 0.2s ease;
 }
 
-/* Hover y página activa */
 .sidebar-izquierda ul.menu li a:hover,
 .sidebar-izquierda ul.menu li a.is-active {
   color: #2b3b42 !important;
@@ -1914,10 +1772,9 @@ body.acc-alto-contraste .indicador-card {
 
 .sidebar-izquierda ul.menu li a:hover::before,
 .sidebar-izquierda ul.menu li a.is-active::before {
-  background-color: #e66400 !important; /* El puntito se pone naranja al pasar o estar activo */
+  background-color: #e66400 !important;
 }
 
-/* Título y texto de la columna derecha */
 .contenido-principal h1,
 .contenido-principal .page-title {
   color: #2b3b42 !important;
@@ -1932,7 +1789,6 @@ body.acc-alto-contraste .indicador-card {
   line-height: 1.7 !important;
 }
 
-/* Adaptación para celulares */
 @media (max-width: 820px) {
   .layout-con-sidebar {
     grid-template-columns: 1fr !important;
@@ -1940,11 +1796,7 @@ body.acc-alto-contraste .indicador-card {
   }
 }
 
-
-/*LEOOOON*/
-/* ======================================================
-   LEÓN INSTITUCIONAL DETRÁS DE CADA TÍTULO DE SECCIÓN
-   ====================================================== */
+/* Inicio sección: León institucional detrás de cada título */
 .bloque-noticias-home .view-header,
 .bloque-destacados-home .view-header,
 .bloque-galeria-home .view-header,
@@ -1966,7 +1818,7 @@ body.acc-alto-contraste .indicador-card {
 .bloque-alianzas-home .view-header::before {
   content: "";
   position: absolute;
-  left: -75px;          /* Posiciona el león justo detrás del círculo */
+  left: -75px;
   top: 50%;
   transform: translateY(-50%);
   width: 150px;
@@ -1980,7 +1832,6 @@ body.acc-alto-contraste .indicador-card {
   z-index: 0;
 }
 
-/* Aseguramos que el texto y el círculo queden por encima del león */
 .bloque-noticias-home .view-header h2,
 .bloque-destacados-home .view-header h2,
 .bloque-galeria-home .view-header h2,
@@ -1992,19 +1843,7 @@ body.acc-alto-contraste .indicador-card {
   z-index: 2 !important;
 }
 
-
-
-
-
-
-
-
-
-
-
-/* ======================================================
-   SECCIÓN DE ALIANZAS (ANTES DEL FOOTER)
-   ====================================================== */
+/* Inicio sección: Alianzas (portada) */
 .bloque-alianzas-home {
   max-width: 1150px;
   margin: 80px auto 60px auto;
@@ -2012,7 +1851,6 @@ body.acc-alto-contraste .indicador-card {
   box-sizing: border-box;
 }
 
-/* Título con círculo azul, línea y puntito gris */
 .titulo-alianzas-decorado,
 .bloque-alianzas-home .view-header h2 {
   position: relative !important;
@@ -2038,7 +1876,7 @@ body.acc-alto-contraste .indicador-card {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #1e7bb8; /* Círculo azul institucional */
+  background: #1e7bb8;
   box-shadow: 0 2px 6px rgba(30, 123, 184, 0.35);
 }
 
@@ -2054,7 +1892,6 @@ body.acc-alto-contraste .indicador-card {
   background-color: #64748b;
 }
 
-/* Fila horizontal centrada de logos */
 .bloque-alianzas-home .view-content {
   display: flex !important;
   justify-content: center !important;
@@ -2070,7 +1907,7 @@ body.acc-alto-contraste .indicador-card {
 }
 
 .bloque-alianzas-home .views-row img {
-  max-height: 62px !important; /* Altura pareja para todos los logos */
+  max-height: 62px !important;
   max-width: 180px !important;
   width: auto !important;
   object-fit: contain !important;
@@ -2083,12 +1920,7 @@ body.acc-alto-contraste .indicador-card {
   transform: scale(1.07) !important;
 }
 
-
-
-
-/* ======================================================
-   SECCIÓN DE ACTIVIDADES (2 TARJETAS CON AFICHE FLOTANTE)
-   ====================================================== */
+/* Inicio sección: Actividades (portada) */
 .bloque-actividades-home {
   max-width: 1150px;
   margin: 70px auto;
@@ -2096,7 +1928,6 @@ body.acc-alto-contraste .indicador-card {
   box-sizing: border-box;
 }
 
-/* León detrás del título ACTIVIDADES */
 .bloque-actividades-home .view-header {
   position: relative !important;
 }
@@ -2118,7 +1949,6 @@ body.acc-alto-contraste .indicador-card {
   z-index: 0;
 }
 
-/* Título con círculo naranja y línea conectora */
 .titulo-actividades-decorado,
 .bloque-actividades-home .view-header h2 {
   position: relative !important;
@@ -2161,7 +1991,6 @@ body.acc-alto-contraste .indicador-card {
   background-color: #94a3b8;
 }
 
-/* Subtítulo debajo de ACTIVIDADES */
 .subtitulo-actividades {
   position: relative !important;
   z-index: 2 !important;
@@ -2171,12 +2000,12 @@ body.acc-alto-contraste .indicador-card {
   font-weight: 400 !important;
 }
 
-/* Cuadrícula de 2 tarjetas */
+/* Cuadrícula de dos columnas con margen izquierdo para el afiche flotante */
 .bloque-actividades-home .view-content {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr) !important;
   gap: 70px !important;
-  padding-left: 45px !important; /* Espacio para el afiche que sobresale a la izquierda */
+  padding-left: 45px !important;
   box-sizing: border-box !important;
   align-items: stretch !important;
 }
@@ -2190,7 +2019,7 @@ body.acc-alto-contraste .indicador-card {
   padding: 0 !important;
 }
 
-/* Tarjeta base (Tarjeta 1: fondo oscuro grafito) */
+/* Tarjeta base de actividad (oscura por defecto) */
 .actividad-card {
   display: flex !important;
   align-items: center !important;
@@ -2210,12 +2039,12 @@ body.acc-alto-contraste .indicador-card {
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2) !important;
 }
 
-/* Afiche sobresaliendo a la izquierda */
+/* Afiche desplazado hacia la izquierda fuera del borde de la tarjeta */
 .actividad-afiche {
   flex-shrink: 0 !important;
   width: 165px !important;
   height: 205px !important;
-  margin-left: -45px !important; /* Efecto flotante hacia afuera */
+  margin-left: -45px !important;
   border-radius: 10px !important;
   overflow: hidden !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22) !important;
@@ -2229,7 +2058,6 @@ body.acc-alto-contraste .indicador-card {
   display: block !important;
 }
 
-/* Bloque de texto a la derecha del afiche */
 .actividad-info {
   display: flex !important;
   flex-direction: column !important;
@@ -2237,7 +2065,7 @@ body.acc-alto-contraste .indicador-card {
   text-align: left !important;
 }
 
-/* Fecha con icono de calendario automático */
+/* Fecha acompañada de icono vectorial de calendario */
 .actividad-fecha {
   display: flex !important;
   align-items: center !important;
@@ -2275,7 +2103,7 @@ body.acc-alto-contraste .indicador-card {
   line-height: 1.45 !important;
 }
 
-/* TARJETA 2 (DERECHA): Fondo blanco, sombra suave, texto e icono oscuros */
+/* Tarjeta par en blanco con texto e icono oscuros */
 .bloque-actividades-home .views-row:nth-child(even) .actividad-card {
   background-color: #ffffff !important;
   color: #2b3b42 !important;
@@ -2293,7 +2121,6 @@ body.acc-alto-contraste .indicador-card {
   background-color: #2b3b42 !important;
 }
 
-/* Botón centrado "+ Ver Más" con "+" gris oscuro */
 .bloque-actividades-home .more-link {
   text-align: center !important;
   margin-top: 45px !important;
@@ -2329,7 +2156,6 @@ body.acc-alto-contraste .indicador-card {
   box-shadow: 0 6px 20px rgba(230, 100, 0, 0.45) !important;
 }
 
-/* Adaptación para celulares y tablets */
 @media (max-width: 900px) {
   .bloque-actividades-home .view-content {
     grid-template-columns: 1fr !important;

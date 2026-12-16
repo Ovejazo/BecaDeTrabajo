@@ -1,3 +1,6 @@
+{# Plantilla principal de página: define la estructura base (cabecera, banner, contenido y pie) #}
+
+{# Cabecera fija con el logo institucional y el menú de navegación principal #}
 <header class="site-header">
   <div class="container-header">
     <div class="header-inner">
@@ -6,18 +9,20 @@
   </div>
 </header>
 
-{# Si hay un banner o hero #}
+{# Región de banner o carrusel principal: solo se renderiza si tiene bloques activos #}
 {% if page.hero %}
   <section class="seccion-hero">
     {{ page.hero }}
   </section>
 {% endif %}
 
-{# Contenido de la página #}
+{# Cuerpo principal de la página #}
 <main class="main-content">
   <div class="container">
+    {# Comprueba si la barra lateral izquierda tiene contenido visible (submenús de páginas internas) #}
     {% set sidebar_content = page.sidebar_left|render %}
     {% if sidebar_content|striptags|trim is not empty %}
+      {# Diseño en dos columnas cuando existe submenú lateral #}
       <div class="layout-con-sidebar">
         <aside class="sidebar-izquierda">
           {{ sidebar_content }}
@@ -27,11 +32,13 @@
         </div>
       </div>
     {% else %}
+      {# Ancho completo cuando no hay barra lateral (por ejemplo, en la portada) #}
       {{ page.content }}
     {% endif %}
   </div>
 </main>
 
+{# Pie de página institucional: solo se muestra si contiene bloques activos #}
 {% if page.footer %}
   <footer class="site-footer">
     <div class="container">

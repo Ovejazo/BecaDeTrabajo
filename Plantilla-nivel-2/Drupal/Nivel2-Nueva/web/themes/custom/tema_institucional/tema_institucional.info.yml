@@ -1,9 +1,13 @@
+# Configuración general del tema personalizado para Drupal 10/11
 name: 'Tema Institucional'
 type: theme
 description: 'Tema personalizado Nivel 2.'
 core_version_requirement: ^10 || ^11
+
+# Tema base oficial de Drupal del cual hereda plantillas y estilos mínimos
 base theme: starterkit_theme
 
+# Regiones disponibles para colocar bloques desde Estructura > Diseño de bloques
 regions:
   header: 'Cabecera (Menú y Logo)'
   hero: 'Banner Principal'
@@ -11,5 +15,6 @@ regions:
   content: 'Contenido Principal'
   footer: 'Pie de Página'
 
+# Librerías CSS y JS que se cargan automáticamente en todas las páginas
 libraries:
   - tema_institucional/global-styling
