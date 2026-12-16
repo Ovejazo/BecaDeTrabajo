@@ -1,0 +1,29 @@
+'block.settings.usach_seccion:*':
+  type: block_settings
+  label: 'Sección opcional USACH'
+  mapping:
+    items:
+      type: sequence
+      label: 'Elementos'
+      sequence:
+        type: mapping
+        label: 'Elemento'
+        mapping:
+          titulo:
+            type: label
+            label: 'Título'
+          fecha:
+            type: label
+            label: 'Fecha'
+          detalle:
+            type: text
+            label: 'Descripción o respuesta'
+          imagen:
+            type: string
+            label: 'Imagen'
+          enlace:
+            type: string
+            label: 'Enlace'
+          valor:
+            type: string
+            label: 'Cifra'

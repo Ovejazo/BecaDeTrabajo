@@ -1,0 +1,25 @@
+global-styling:
+  version: 1.0
+  css:
+    theme:
+      https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@400;600;700;800&display=swap: { type: external, minified: true }
+      css/styles.css: {}
+      css/header.css: {}
+      css/hero.css: {}
+      css/accesos.css: {}
+      css/noticias.css: {}
+      css/videos.css: {}
+      css/galeria.css: {}
+      css/destacados.css: {}
+      css/actividades.css: {}
+      css/alianzas.css: {}
+      css/academicos.css: {}
+  js:
+    js/main.js: {}
+  dependencies:
+    - core/drupal
+
+secciones_nivel_2:
+  css:
+    theme:
+      css/secciones-nivel-2.css: {}

@@ -1,0 +1,26 @@
+langcode: es
+status: false
+dependencies:
+  module:
+    - usach_secciones
+  theme:
+    - usach_theme_nuevo
+id: usach_theme_nuevo_usach_faq
+theme: usach_theme_nuevo
+region: modulos_opcionales
+weight: 1
+provider: null
+plugin: 'usach_seccion:faq'
+settings:
+  id: 'usach_seccion:faq'
+  label: 'Preguntas frecuentes'
+  label_display: ''
+  provider: usach_secciones
+  items:
+    -
+      titulo: '¿Qué tipo de recursos puedo encontrar en Biblioteca digital?'
+      detalle: 'Respuesta de ejemplo. La unidad puede publicar protocolos, revistas y otros recursos en esa sección.'
+    -
+      titulo: '¿Dónde reviso las próximas actividades?'
+      detalle: 'Respuesta de ejemplo. Busca la sección Actividades en la portada del sitio.'
+visibility: {  }

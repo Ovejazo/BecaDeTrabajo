@@ -1,0 +1,201 @@
+/* ==========================================================================
+   SECCIÓN GALERÍA INSTITUCIONAL - TECNOLÓGICO NIVEL 3 (DISEÑO NUEVO)
+   ========================================================================== */
+
+.section-galeria-nivel3 {
+    padding: 50px 0 65px;
+    background-color: #ffffff;
+}
+
+/* --- ENCABEZADO INSTITUCIONAL GALERÍA (INDICADOR AZUL INSTITUCIONAL) --- */
+.section-galeria-nivel3 .section-header-institutional {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.section-galeria-nivel3 .indicator-circle {
+    width: 18px;
+    height: 18px;
+    background-color: #1982c4; /* Azul institucional para Galería */
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.section-galeria-nivel3 .indicator-line {
+    width: 22px;
+    height: 2px;
+    background-color: #64748b;
+    display: inline-block;
+}
+
+.section-galeria-nivel3 .indicator-dot {
+    width: 5px;
+    height: 5px;
+    background-color: #64748b;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.section-galeria-nivel3 .section-title-institutional {
+    font-family: var(--font-heading, "Montserrat", "Open Sans", sans-serif);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #2b3640;
+    margin: 0;
+    line-height: 1;
+}
+
+/* --- GRILLA DE 3 FOTOS EN VERTICAL --- */
+.galeria-n3-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 28px !important;
+    margin-bottom: 35px !important;
+    align-items: stretch;
+}
+
+/* Enlace contenedor de toda la tarjeta */
+.galeria-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Tarjeta individual de galería */
+.galeria-n3-card {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+    height: 100% !important;
+    border: none !important;
+}
+
+.galeria-n3-card:hover {
+    transform: translateY(-4px) !important;
+}
+
+/* 1. TARJETAS CLARAS (1ra y 3ra): Fondo blanco con borde sutil */
+.galeria-n3-card:nth-child(odd),
+.galeria-n3-card.card-light {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+    color: #2b3640 !important;
+}
+
+.galeria-n3-card:nth-child(odd):hover,
+.galeria-n3-card.card-light:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.galeria-n3-card:nth-child(odd) .galeria-n3-caption,
+.galeria-n3-card.card-light .galeria-n3-caption,
+.galeria-n3-card:nth-child(odd) .galeria-n3-caption a,
+.galeria-n3-card.card-light .galeria-n3-caption a {
+    color: #2b3640 !important;
+}
+
+/* 2. TARJETA CENTRAL DESTACADA (2da): Fondo pizarra institucional #2b3640 */
+.galeria-n3-card:nth-child(2),
+.galeria-n3-card.card-dark {
+    background-color: #2b3640 !important;
+    border: 1px solid #2b3640 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    color: #ffffff !important;
+}
+
+.galeria-n3-card:nth-child(2):hover,
+.galeria-n3-card.card-dark:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+.galeria-n3-card:nth-child(2) .galeria-n3-caption,
+.galeria-n3-card.card-dark .galeria-n3-caption,
+.galeria-n3-card:nth-child(2) .galeria-n3-caption a,
+.galeria-n3-card.card-dark .galeria-n3-caption a {
+    color: #ffffff !important;
+}
+
+/* Contenedor de la foto vertical */
+.galeria-n3-thumb-wrap {
+    width: 100% !important;
+    height: 350px !important;
+    min-height: 320px !important;
+    max-height: 380px !important;
+    overflow: hidden !important;
+    background-color: #0f172a;
+}
+
+.galeria-n3-thumb {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 0 !important;
+    display: block !important;
+    transition: transform 0.4s ease !important;
+}
+
+.galeria-n3-card:hover .galeria-n3-thumb {
+    transform: scale(1.03) !important;
+}
+
+/* Cuerpo de texto inferior */
+.galeria-n3-body {
+    padding: 18px 22px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    flex-grow: 1 !important;
+}
+
+.galeria-n3-caption {
+    font-family: var(--font-body, "Open Sans", Arial, sans-serif) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    letter-spacing: -0.1px;
+}
+
+.galeria-n3-caption a {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+/* Botón inferior "+ Ver Más" */
+.galeria-actions-center {
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .galeria-n3-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .galeria-n3-grid {
+        grid-template-columns: 1fr !important;
+        gap: 22px !important;
+    }
+    .galeria-n3-thumb-wrap {
+        height: 280px !important;
+        min-height: 280px !important;
+    }
+}

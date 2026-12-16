@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Plantilla del bloque Sección Alianzas - USACH Nivel 3 (Diseño Institucional).
+ */
+#}
+<section class="section-alianzas section-alianzas-nivel3" id="alianzas">
+    <div class="container">
+        {# Encabezado institucional: círculo celeste/azul + línea + punto + ALIANZAS #}
+        <div class="section-header-institutional">
+            <span class="indicator-circle"></span>
+            <span class="indicator-line"></span>
+            <span class="indicator-dot"></span>
+            <h2 class="section-title-institutional">{{ seccion_titulo|default('ALIANZAS') }}</h2>
+        </div>
+
+        {# Grilla horizontal de logotipos institucionales #}
+        <div class="alianzas-grid alianzas-logos">
+            {% if alianzas_logos is not empty %}
+                {% for logo in alianzas_logos %}
+                    <div class="alianza-logo-item">
+                        <img src="{{ logo.url }}" alt="{{ logo.alt }}">
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="alianza-logo-item">
+                    <img src="{{ base_path ~ directory }}/images/alianza-latindex.svg" alt="Latindex">
+                </div>
+                <div class="alianza-logo-item">
+                    <img src="{{ base_path ~ directory }}/images/alianza-emerging.svg" alt="Emerging Sources Citation Index">
+                </div>
+                <div class="alianza-logo-item">
+                    <img src="{{ base_path ~ directory }}/images/alianza-dialnet.svg" alt="Dialnet">
+                </div>
+                <div class="alianza-logo-item">
+                    <img src="{{ base_path ~ directory }}/images/alianza-erihplus.svg" alt="ERIHPLUS">
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

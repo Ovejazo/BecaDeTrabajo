@@ -1,0 +1,7 @@
+name: 'Secciones opcionales USACH'
+type: module
+description: 'Bloques de Actividades, Alianzas, Biblioteca digital, Preguntas frecuentes e Indicadores.'
+package: USACH
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:block

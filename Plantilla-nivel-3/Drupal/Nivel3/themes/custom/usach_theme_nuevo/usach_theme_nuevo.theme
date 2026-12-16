@@ -1,0 +1,764 @@
+<?php
+
+/**
+ * @file
+ * Funciones de preprocesamiento para el tema USACH Nivel 3.
+ * Integra contenido dinámico por etiquetas, calendario automático y ajustes de interfaz.
+ */
+
+use Drupal\node\Entity\Node;
+
+/**
+ * Función auxiliar para consultar nodos publicados por etiqueta de taxonomía.
+ */
+function _usach_theme_nuevo_get_nodes_by_tag(array $tag_names, $limit = 3) {
+  try {
+    $entity_type_manager = \Drupal::entityTypeManager();
+    $term_storage = $entity_type_manager->getStorage('taxonomy_term');
+
+    $term_query = $term_storage->getQuery()
+      ->condition('name', $tag_names, 'IN')
+      ->accessCheck(FALSE);
+    $term_ids = $term_query->execute();
+
+    if (empty($term_ids)) {
+      return [];
+    }
+
+    $node_storage = $entity_type_manager->getStorage('node');
+    $query = $node_storage->getQuery()
+      ->condition('status', 1)
+      ->condition('type', 'article')
+      ->condition('field_tags', array_values($term_ids), 'IN')
+      ->sort('created', 'DESC')
+      ->range(0, $limit)
+      ->accessCheck(FALSE);
+
+    $nids = $query->execute();
+    if (empty($nids)) {
+      return [];
+    }
+
+    $nodes = $node_storage->loadMultiple($nids);
+    $date_formatter = \Drupal::service('date.formatter');
+    $file_url_generator = \Drupal::service('file_url_generator');
+    $items = [];
+
+    foreach ($nodes as $node) {
+      $img_url = '';
+      if ($node->hasField('field_image') && !$node->get('field_image')->isEmpty()) {
+        $file = $node->get('field_image')->entity;
+        if ($file) {
+          $img_url = $file_url_generator->generateAbsoluteString($file->getFileUri());
+        }
+      }
+
+      $summary = '';
+      if ($node->hasField('body') && !$node->get('body')->isEmpty()) {
+        $body_val = $node->get('body')->summary ?: strip_tags($node->get('body')->value);
+        $summary = mb_strimwidth($body_val, 0, 110, '...');
+      }
+
+      $items[] = [
+        'id' => $node->id(),
+        'title' => $node->getTitle(),
+        'url' => $node->toUrl()->toString(),
+        'date' => $date_formatter->format($node->getCreatedTime(), 'custom', 'd \d\e F'),
+        'image' => $img_url,
+        'summary' => $summary,
+      ];
+    }
+
+    return $items;
+  } catch (\Exception $e) {
+    return [];
+  }
+}
+
+/**
+ * Obtiene automáticamente las 2 actividades más cercanas en el tiempo a partir de un JSON o API.
+ */
+function _usach_theme_nuevo_get_proximas_actividades() {
+  $meses = [
+    1 => 'de enero',
+    2 => 'de febrero',
+    3 => 'de marzo',
+    4 => 'de abril',
+    5 => 'de mayo',
+    6 => 'de junio',
+    7 => 'de julio',
+    8 => 'de agosto',
+    9 => 'de septiembre',
+    10 => 'de octubre',
+    11 => 'de noviembre',
+    12 => 'de diciembre',
+  ];
+
+  $json_path = DRUPAL_ROOT . '/themes/custom/usach_theme_nuevo/data/actividades.json';
+  if (!file_exists($json_path)) {
+    return [];
+  }
+
+  $json_content = file_get_contents($json_path);
+  $data = json_decode($json_content, TRUE);
+  if (!is_array($data) || empty($data)) {
+    return [];
+  }
+
+  $hoy = strtotime('today 00:00:00');
+  $futuras = [];
+  $pasadas = [];
+
+  foreach ($data as $item) {
+    if (empty($item['fecha']) || empty($item['titulo'])) {
+      continue;
+    }
+    $time = strtotime($item['fecha']);
+    if (!$time) {
+      continue;
+    }
+
+    $mes_num = (int) date('n', $time);
+    $mes_nombre = isset($meses[$mes_num]) ? $meses[$mes_num] : date('F', $time);
+
+    $theme_path = \Drupal::theme()->getActiveTheme()->getPath();
+    $afiche_url = '';
+    if (!empty($item['afiche'])) {
+      if (str_starts_with($item['afiche'], 'http') || str_starts_with($item['afiche'], '/')) {
+        $afiche_url = $item['afiche'];
+      } else {
+        $afiche_url = base_path() . $theme_path . '/' . ltrim($item['afiche'], '/');
+      }
+    }
+
+    $obj = [
+      'timestamp' => $time,
+      'dia' => date('d', $time),
+      'day' => date('d', $time),
+      'mes' => $mes_nombre,
+      'month' => $mes_nombre,
+      'fecha_texto' => !empty($item['fecha_texto']) ? $item['fecha_texto'] : date('d', $time) . ' ' . $mes_nombre,
+      'titulo' => $item['titulo'],
+      'title' => $item['titulo'],
+      'descripcion' => !empty($item['descripcion']) ? $item['descripcion'] : '',
+      'afiche' => $afiche_url,
+      'boton_texto' => !empty($item['boton_texto']) ? $item['boton_texto'] : 'Ver Más',
+      'enlace' => !empty($item['enlace']) ? $item['enlace'] : '#',
+      'url' => !empty($item['enlace']) ? $item['enlace'] : '#',
+    ];
+
+    if ($time >= $hoy) {
+      $futuras[] = $obj;
+    } else {
+      $pasadas[] = $obj;
+    }
+  }
+
+  // Si hay actividades futuras, las ordenamos; si no, mostramos las que están configuradas
+  usort($futuras, function ($a, $b) {
+    return $a['timestamp'] <=> $b['timestamp'];
+  });
+
+  usort($pasadas, function ($a, $b) {
+    return $b['timestamp'] <=> $a['timestamp'];
+  });
+
+  $resultado = $futuras;
+  if (count($resultado) < 2) {
+    foreach ($pasadas as $p) {
+      $resultado[] = $p;
+      if (count($resultado) >= 2) {
+        break;
+      }
+    }
+  }
+
+  // Si aún no alcanza 2, devolvemos todo lo que haya en data
+  if (empty($resultado) && !empty($data)) {
+    foreach ($data as $raw) {
+      $afiche_url = '';
+      if (!empty($raw['afiche'])) {
+        $afiche_url = str_starts_with($raw['afiche'], 'http') || str_starts_with($raw['afiche'], '/')
+          ? $raw['afiche']
+          : base_path() . $theme_path . '/' . ltrim($raw['afiche'], '/');
+      }
+      $resultado[] = [
+        'fecha_texto' => $raw['fecha_texto'] ?? ($raw['fecha'] ?? ''),
+        'titulo' => $raw['titulo'] ?? '',
+        'title' => $raw['titulo'] ?? '',
+        'descripcion' => $raw['descripcion'] ?? '',
+        'afiche' => $afiche_url,
+        'boton_texto' => $raw['boton_texto'] ?? 'Ver Más',
+        'enlace' => $raw['enlace'] ?? '#',
+        'url' => $raw['enlace'] ?? '#',
+      ];
+    }
+  }
+
+  return array_slice($resultado, 0, 2);
+}
+
+/**
+ * Obtiene las 3 noticias destacadas más recientes de Drupal.
+ */
+function _usach_theme_nuevo_get_noticias_destacadas() {
+  $noticias = _usach_theme_nuevo_get_nodes_by_tag(['Noticias', 'Noticia', 'noticias', 'noticia'], 3);
+
+  if (empty($noticias)) {
+    $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+    $nids = $node_storage->getQuery()
+      ->condition('status', 1)
+      ->condition('type', 'article')
+      ->sort('created', 'DESC')
+      ->range(0, 3)
+      ->accessCheck(FALSE)
+      ->execute();
+
+    if (!empty($nids)) {
+      $nodes = $node_storage->loadMultiple($nids);
+      $date_formatter = \Drupal::service('date.formatter');
+      $file_url_generator = \Drupal::service('file_url_generator');
+
+      foreach ($nodes as $node) {
+        $img_url = '';
+        if ($node->hasField('field_image') && !$node->get('field_image')->isEmpty()) {
+          $file = $node->get('field_image')->entity;
+          if ($file) {
+            $img_url = $file_url_generator->generateAbsoluteString($file->getFileUri());
+          }
+        }
+
+        $noticias[] = [
+          'id' => $node->id(),
+          'title' => $node->getTitle(),
+          'url' => $node->toUrl()->toString(),
+          'date' => $date_formatter->format($node->getCreatedTime(), 'custom', 'd \d\e F'),
+          'image' => $img_url,
+          'summary' => '',
+        ];
+      }
+    }
+  }
+
+  foreach ($noticias as &$item) {
+    if (empty($item['image'])) {
+      $item['image'] = 'https://picsum.photos/seed/noticia' . $item['id'] . '/700/400';
+    }
+  }
+
+  return $noticias;
+}
+
+/**
+ * Obtiene automáticamente los 2 videos más recientes.
+ */
+function _usach_theme_nuevo_get_videos_destacados() {
+  $videos = _usach_theme_nuevo_get_nodes_by_tag(['Videos', 'Video', 'videos', 'video'], 2);
+  foreach ($videos as &$v) {
+    if (empty($v['image'])) {
+      $v['image'] = 'https://picsum.photos/seed/video' . $v['id'] . '/600/400';
+    }
+  }
+  return $videos;
+}
+
+/**
+ * Obtiene automáticamente las 3 imágenes más recientes de la galería.
+ */
+function _usach_theme_nuevo_get_galeria_destacada() {
+  $galeria = _usach_theme_nuevo_get_nodes_by_tag(['Galería', 'Galeria', 'galería', 'galeria'], 3);
+  foreach ($galeria as &$g) {
+    if (empty($g['image'])) {
+      $g['image'] = 'https://picsum.photos/seed/galeria' . $g['id'] . '/500/350';
+    }
+  }
+  return $galeria;
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function usach_theme_nuevo_preprocess_page(&$variables) {
+  try {
+    // 1. NOTICIAS (Hasta 3: 1 destacada + 2 secundarias)
+    $variables['noticias_destacadas'] = _usach_theme_nuevo_get_noticias_destacadas();
+
+    // 2. VIDEOS (Hasta 2)
+    $variables['videos_destacados'] = _usach_theme_nuevo_get_videos_destacados();
+
+    // 3. GALERÍA (Hasta 3)
+    $variables['galeria_destacada'] = _usach_theme_nuevo_get_galeria_destacada();
+
+    // 4. DESTACADOS (Hasta 3)
+    $destacados = _usach_theme_nuevo_get_nodes_by_tag(['Destacados', 'Destacado', 'destacados', 'destacado'], 3);
+    $variables['destacados_items'] = $destacados;
+
+    // 5. ACTIVIDADES / CALENDARIO (Desde JSON o API)
+    $variables['actividades_proximas'] = _usach_theme_nuevo_get_proximas_actividades();
+
+    // 6. REDES SOCIALES (Configurables desde el navegador en Apariencia -> Configuración)
+    $variables['social_facebook'] = theme_get_setting('social_facebook') ?: 'https://facebook.com/usach';
+    $variables['social_twitter'] = theme_get_setting('social_twitter') ?: 'https://twitter.com/usach';
+    $variables['social_youtube'] = theme_get_setting('social_youtube') ?: 'https://youtube.com/usach';
+    $variables['social_instagram'] = theme_get_setting('social_instagram') ?: 'https://instagram.com/usach';
+
+    // 7. Título y alias de páginas interiores
+    $node = \Drupal::routeMatch()->getParameter('node');
+    if ($node instanceof \Drupal\node\NodeInterface) {
+      $variables['page_title'] = $node->getTitle();
+    }
+    $current_path = \Drupal::service('path.current')->getPath();
+    $alias = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
+    $variables['current_page_alias'] = ltrim($alias, '/');
+
+  } catch (\Exception $e) {
+    $variables['noticias_destacadas'] = [];
+    $variables['videos_destacados'] = [];
+    $variables['galeria_destacada'] = [];
+    $variables['destacados_items'] = [];
+    $variables['actividades_proximas'] = [];
+    $variables['social_facebook'] = 'https://facebook.com/usach';
+    $variables['social_twitter'] = 'https://twitter.com/usach';
+    $variables['social_youtube'] = 'https://youtube.com/usach';
+    $variables['social_instagram'] = 'https://instagram.com/usach';
+  }
+}
+
+
+/**
+ * Implements hook_theme_suggestions_block_alter().
+ */
+function usach_theme_nuevo_theme_suggestions_block_alter(array &$suggestions, array $variables) {
+  if (isset($variables['elements']['content']['#block_content'])) {
+    $bundle = $variables['elements']['content']['#block_content']->bundle();
+    $suggestions[] = 'block__' . $bundle;
+    $suggestions[] = 'block__block_content__' . $bundle;
+  }
+}
+
+
+/**
+ * Implements hook_preprocess_block().
+ */
+function usach_theme_nuevo_preprocess_block(&$variables) {
+  $block = $variables['content']['#block_content'] ?? ($variables['elements']['content']['#block_content'] ?? null);
+  if ($block && $block->bundle() === 'accesos_rapidos') {
+    $file_url_generator = \Drupal::service('file_url_generator');
+    for ($i = 1; $i <= 3; $i++) {
+      $icon_field = 'field_icono_' . $i;
+      $url = '';
+
+      // 1. Imagen subida directamente en el bloque
+      if ($block->hasField($icon_field) && !$block->get($icon_field)->isEmpty()) {
+        $file = $block->get($icon_field)->entity;
+        if ($file) {
+          $url = $file_url_generator->generateString($file->getFileUri());
+        }
+      }
+
+      // 2. Imagen predeterminada configurada en el campo (carpeta default_images)
+      if (empty($url) && $block->hasField($icon_field)) {
+        try {
+          $field_def = $block->get($icon_field)->getFieldDefinition();
+          $default_image = $field_def->getSetting('default_image');
+          if (!empty($default_image['uuid'])) {
+            $files = \Drupal::entityTypeManager()->getStorage('file')->loadByProperties(['uuid' => $default_image['uuid']]);
+            $default_file = reset($files);
+            if ($default_file) {
+              $url = $file_url_generator->generateString($default_file->getFileUri());
+            }
+          }
+        } catch (\Exception $e) {
+          // Fallback silencioso
+        }
+      }
+
+      $variables['pildora_' . $i . '_icon_url'] = $url;
+
+      // Enlace y título
+      $link_field = 'field_enlace_' . $i;
+      $link_url = '';
+      $link_title = '';
+      if ($block->hasField($link_field) && !$block->get($link_field)->isEmpty()) {
+        $link_item = $block->get($link_field)->first();
+        if ($link_item) {
+          $link_title = $link_item->title ?? '';
+          try {
+            $link_url = $link_item->getUrl()->toString();
+          } catch (\Exception $e) {
+            $link_url = $link_item->uri ?? '';
+          }
+        }
+      }
+      $variables['pildora_' . $i . '_title'] = $link_title;
+      $variables['pildora_' . $i . '_url'] = $link_url;
+    }
+  }
+
+  // Lógica para el bloque de Banner / Hero Slider
+  if ($block && $block->bundle() === 'hero_slider') {
+    $variables['hero_title'] = ($block->hasField('field_titulo') && !$block->get('field_titulo')->isEmpty())
+      ? $block->get('field_titulo')->value
+      : 'Revisa las colecciones';
+
+    $variables['hero_desc'] = ($block->hasField('field_descripcion') && !$block->get('field_descripcion')->isEmpty())
+      ? $block->get('field_descripcion')->value
+      : 'Buscamos fomentar la difusión de ideas y ser un aporte significativo en el avance de los estudios sociales y políticos, las artes y las humanidades.';
+
+    $btn_url = '#colecciones';
+    $btn_title = 'VER AQUÍ';
+    if ($block->hasField('field_boton') && !$block->get('field_boton')->isEmpty()) {
+      $btn_item = $block->get('field_boton')->first();
+      if ($btn_item) {
+        $btn_title = $btn_item->title ?: 'VER AQUÍ';
+        try {
+          $btn_url = $btn_item->getUrl()->toString();
+        } catch (\Exception $e) {
+          $btn_url = $btn_item->uri ?: '#colecciones';
+        }
+      }
+    }
+    $variables['hero_btn_url'] = $btn_url;
+    $variables['hero_btn_title'] = $btn_title;
+
+    $img_url = '';
+    if ($block->hasField('field_imagen') && !$block->get('field_imagen')->isEmpty()) {
+      $file = $block->get('field_imagen')->entity;
+      if ($file) {
+        $img_url = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+      }
+    }
+    $variables['hero_img_url'] = $img_url;
+  }
+
+  // Lógica para el bloque de Sección Noticias
+  if ($block && $block->bundle() === 'seccion_noticias') {
+    $variables['noticias_destacadas'] = _usach_theme_nuevo_get_noticias_destacadas();
+    $variables['seccion_titulo'] = ($block->hasField('field_titulo') && !$block->get('field_titulo')->isEmpty())
+      ? $block->get('field_titulo')->value
+      : 'Noticias';
+  }
+
+  // Lógica para el bloque de Sección Videos
+  if ($block && $block->bundle() === 'seccion_videos') {
+    $variables['videos_destacados'] = _usach_theme_nuevo_get_videos_destacados();
+    $variables['seccion_titulo'] = ($block->hasField('field_titulo') && !$block->get('field_titulo')->isEmpty())
+      ? $block->get('field_titulo')->value
+      : 'Videos';
+  }
+
+  // Lógica para el bloque de Sección Galería
+  if ($block && $block->bundle() === 'seccion_galeria') {
+    $variables['galeria_destacada'] = _usach_theme_nuevo_get_galeria_destacada();
+    $titulo = 'Galería';
+    if ($block->hasField('field_titulo') && !$block->get('field_titulo')->isEmpty()) {
+      $titulo = $block->get('field_titulo')->value;
+    } elseif ($block->hasField('field_titulo_de_galeria') && !$block->get('field_titulo_de_galeria')->isEmpty()) {
+      $titulo = $block->get('field_titulo_de_galeria')->value;
+    }
+    $variables['seccion_titulo'] = $titulo;
+  }
+
+  // Lógica para el bloque de Sección Actividades (Fechas)
+  if ($block && $block->bundle() === 'seccion_actividades') {
+    $variables['actividades_proximas'] = _usach_theme_nuevo_get_proximas_actividades();
+    $titulo = 'Actividades';
+    if ($block->hasField('field_titulo') && !$block->get('field_titulo')->isEmpty()) {
+      $titulo = $block->get('field_titulo')->value;
+    } elseif ($block->hasField('field_titulo_de_actividades') && !$block->get('field_titulo_de_actividades')->isEmpty()) {
+      $titulo = $block->get('field_titulo_de_actividades')->value;
+    } elseif ($block->hasField('field_titulo_de_la_seccion_act') && !$block->get('field_titulo_de_la_seccion_act')->isEmpty()) {
+      $titulo = $block->get('field_titulo_de_la_seccion_act')->value;
+    }
+    $variables['seccion_titulo'] = $titulo;
+  }
+
+  // Lógica para el bloque de Sección Alianzas
+  if ($block && ($block->bundle() === 'seccion_alianzas' || $block->bundle() === 'seccion_alianza')) {
+    $file_url_generator = \Drupal::service('file_url_generator');
+    $logos = [];
+
+    if ($block->hasField('field_logos') && !$block->get('field_logos')->isEmpty()) {
+      foreach ($block->get('field_logos') as $item) {
+        if ($item->entity) {
+          $logos[] = [
+            'url' => $file_url_generator->generateString($item->entity->getFileUri()),
+            'alt' => $item->alt ?: 'Alianza',
+          ];
+        }
+      }
+    }
+
+    $variables['alianzas_logos'] = $logos;
+    $titulo = 'ALIANZAS';
+    if ($block->hasField('field_titulo') && !$block->get('field_titulo')->isEmpty()) {
+      $titulo = $block->get('field_titulo')->value;
+    } elseif ($block->hasField('field_seccion_alianza') && !$block->get('field_seccion_alianza')->isEmpty()) {
+      $titulo = $block->get('field_seccion_alianza')->value;
+    }
+    if (empty($titulo) || $titulo === 'Alianzas o Indexaciones') {
+      $titulo = 'ALIANZAS';
+    }
+    $variables['seccion_titulo'] = $titulo;
+  }
+
+  // Lógica para el bloque de Sección Destacados
+  if ($block && $block->bundle() === 'seccion_destacados') {
+    $file_url_generator = \Drupal::service('file_url_generator');
+    $titulo = 'Destacados';
+    if ($block->hasField('field_titulo_de_destacados') && !$block->get('field_titulo_de_destacados')->isEmpty()) {
+      $titulo = $block->get('field_titulo_de_destacados')->value;
+    } elseif ($block->hasField('field_titulo') && !$block->get('field_titulo')->isEmpty()) {
+      $titulo = $block->get('field_titulo')->value;
+    }
+    $variables['seccion_titulo'] = $titulo;
+
+    // Enlace general "Ver más" si existe
+    $enlace_ver_mas = '#';
+    foreach (['field_enlace_ver_mas', 'field_enlace_mas', 'field_link_more', 'field_enlace'] as $mas_field) {
+      if ($block->hasField($mas_field) && !$block->get($mas_field)->isEmpty()) {
+        $mas_item = $block->get($mas_field)->first();
+        if ($mas_item) {
+          try {
+            $enlace_ver_mas = $mas_item->getUrl() ? $mas_item->getUrl()->toString() : ($mas_item->uri ?? '#');
+          } catch (\Exception $e) {
+            $enlace_ver_mas = $mas_item->uri ?? '#';
+          }
+        }
+        break;
+      }
+    }
+    $variables['enlace_ver_mas'] = $enlace_ver_mas;
+
+    for ($i = 1; $i <= 3; $i++) {
+      $img_field = 'field_imagen_' . $i;
+      $url = '';
+      $alt = 'Destacado ' . $i;
+      if ($block->hasField($img_field) && !$block->get($img_field)->isEmpty()) {
+        $item = $block->get($img_field)->first();
+        if ($item && $item->entity) {
+          $url = $file_url_generator->generateString($item->entity->getFileUri());
+          $alt = !empty($item->alt) ? $item->alt : $alt;
+        }
+      }
+      $variables['destacado_' . $i . '_img'] = $url;
+      $variables['destacado_' . $i . '_alt'] = $alt;
+
+      // Soporte para posibles campos de enlaces en cada destacado
+      $link_url = '';
+      foreach (['field_enlace_' . $i, 'field_link_' . $i, 'field_url_' . $i] as $link_field) {
+        if ($block->hasField($link_field) && !$block->get($link_field)->isEmpty()) {
+          $link_item = $block->get($link_field)->first();
+          if ($link_item) {
+            try {
+              $link_url = $link_item->getUrl() ? $link_item->getUrl()->toString() : ($link_item->uri ?? '');
+            } catch (\Exception $e) {
+              $link_url = $link_item->uri ?? '';
+            }
+          }
+          break;
+        }
+      }
+      $variables['destacado_' . $i . '_url'] = $link_url;
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_views_view_unformatted().
+ */
+function usach_theme_nuevo_preprocess_views_view_unformatted(&$variables) {
+  $view = $variables['view'] ?? null;
+  if (!$view) {
+    return;
+  }
+
+  $file_url_generator = \Drupal::service('file_url_generator');
+
+  // Vista: Carrusel Hero
+  if ($view->id() === 'carrusel_hero') {
+    $slides = [];
+    if (!empty($view->result)) {
+      foreach ($view->result as $row) {
+        $node = $row->_entity ?? null;
+        if (!$node && !empty($row->nid)) {
+          $node = \Drupal\node\Entity\Node::load($row->nid);
+        }
+        if ($node) {
+          $img_url = '';
+          if ($node->hasField('field_image') && !$node->get('field_image')->isEmpty()) {
+            $file = $node->get('field_image')->entity;
+            if ($file) {
+              $img_url = $file_url_generator->generateAbsoluteString($file->getFileUri());
+            }
+          }
+          if (empty($img_url)) {
+            $theme_path = \Drupal::theme()->getActiveTheme()->getPath();
+            $img_url = base_path() . $theme_path . '/images/6-EspaciosUsach.jpg';
+          }
+
+          $body_text = '';
+          if ($node->hasField('body') && !$node->get('body')->isEmpty()) {
+            $body_val = $node->get('body')->summary;
+            if (empty($body_val)) {
+              $body_val = strip_tags($node->get('body')->value);
+            }
+            $body_text = trim(preg_replace('/\s+/', ' ', $body_val));
+            if (mb_strlen($body_text) > 220) {
+              $body_text = mb_substr($body_text, 0, 217) . '...';
+            }
+          }
+
+          $slides[] = [
+            'id' => $node->id(),
+            'title' => $node->getTitle(),
+            'body' => $body_text,
+            'url' => $node->toUrl()->toString(),
+            'image' => $img_url,
+          ];
+        }
+      }
+    }
+    $variables['carrusel_slides'] = $slides;
+  }
+
+  // Vista: Videos
+  if ($view->id() === 'videos') {
+    $videos = [];
+    if (!empty($view->result)) {
+      foreach ($view->result as $row) {
+        $node = $row->_entity ?? null;
+        if ($node) {
+          $img_url = '';
+          if ($node->hasField('field_image') && !$node->get('field_image')->isEmpty()) {
+            $file = $node->get('field_image')->entity;
+            if ($file) {
+              $img_url = $file_url_generator->generateAbsoluteString($file->getFileUri());
+            }
+          }
+          if (empty($img_url)) {
+            $img_url = 'https://picsum.photos/seed/video' . $node->id() . '/600/400';
+          }
+
+          $videos[] = [
+            'id' => $node->id(),
+            'title' => $node->getTitle(),
+            'url' => $node->toUrl()->toString(),
+            'image' => $img_url,
+          ];
+        }
+      }
+    }
+    $variables['videos_list'] = $videos;
+  }
+
+  // Vista: Noticias
+  if ($view->id() === 'noticias') {
+    $noticias = [];
+    $meses = [
+      1 => 'enero', 2 => 'febrero', 3 => 'marzo', 4 => 'abril',
+      5 => 'mayo', 6 => 'junio', 7 => 'julio', 8 => 'agosto',
+      9 => 'septiembre', 10 => 'octubre', 11 => 'noviembre', 12 => 'diciembre',
+    ];
+
+    if (!empty($view->result)) {
+      foreach ($view->result as $row) {
+        $node = $row->_entity ?? null;
+        if (!$node && !empty($row->nid)) {
+          $node = \Drupal\node\Entity\Node::load($row->nid);
+        }
+        if ($node) {
+          $img_url = '';
+          if ($node->hasField('field_image') && !$node->get('field_image')->isEmpty()) {
+            $file = $node->get('field_image')->entity;
+            if ($file) {
+              $img_url = $file_url_generator->generateAbsoluteString($file->getFileUri());
+            }
+          }
+          if (empty($img_url)) {
+            $theme_path = \Drupal::theme()->getActiveTheme()->getPath();
+            $img_url = base_path() . $theme_path . '/images/6-EspaciosUsach.jpg';
+          }
+
+          $created = $node->getCreatedTime();
+          $dia = date('j', $created);
+          $mes_num = (int) date('n', $created);
+          $mes_nombre = $meses[$mes_num] ?? date('F', $created);
+          $fecha_formateada = $dia . ' de ' . $mes_nombre;
+
+          $summary = '';
+          if ($node->hasField('body') && !$node->get('body')->isEmpty()) {
+            $body_val = $node->get('body')->summary ?: strip_tags($node->get('body')->value);
+            $summary = mb_strimwidth($body_val, 0, 110, '...');
+          }
+
+          $noticias[] = [
+            'id' => $node->id(),
+            'title' => $node->getTitle(),
+            'url' => $node->toUrl()->toString(),
+            'date' => $fecha_formateada,
+            'image' => $img_url,
+            'summary' => $summary,
+          ];
+        }
+      }
+    }
+    $variables['noticias_list'] = $noticias;
+  }
+
+  // Vista: Académicos y Funcionarios
+  if ($view->id() === 'academicos' || $view->id() === 'funcionarios') {
+    $academicos = [];
+    if (!empty($view->result)) {
+      foreach ($view->result as $row) {
+        $node = $row->_entity ?? null;
+        if (!$node && !empty($row->nid)) {
+          $node = \Drupal\node\Entity\Node::load($row->nid);
+        }
+        if ($node) {
+          $foto_url = '';
+          if ($node->hasField('field_foto') && !$node->get('field_foto')->isEmpty()) {
+            $file = $node->get('field_foto')->entity;
+            if ($file) {
+              $foto_url = $file_url_generator->generateString($file->getFileUri());
+            }
+          }
+          if (empty($foto_url) && $node->hasField('field_image') && !$node->get('field_image')->isEmpty()) {
+            $file = $node->get('field_image')->entity;
+            if ($file) {
+              $foto_url = $file_url_generator->generateString($file->getFileUri());
+            }
+          }
+
+          $cargo = '';
+          if ($node->hasField('field_cargo') && !$node->get('field_cargo')->isEmpty()) {
+            $cargo = $node->get('field_cargo')->value;
+          }
+
+          $correo = '';
+          if ($node->hasField('field_correo_electronico') && !$node->get('field_correo_electronico')->isEmpty()) {
+            $correo = $node->get('field_correo_electronico')->value;
+          } elseif ($node->hasField('field_correo') && !$node->get('field_correo')->isEmpty()) {
+            $correo = $node->get('field_correo')->value;
+          }
+
+          $telefono = '';
+          if ($node->hasField('field_telefono') && !$node->get('field_telefono')->isEmpty()) {
+            $telefono = $node->get('field_telefono')->value;
+          }
+
+          $academicos[] = [
+            'id' => $node->id(),
+            'nombre' => $node->getTitle(),
+            'foto' => $foto_url,
+            'cargo' => $cargo,
+            'correo' => $correo,
+            'telefono' => $telefono,
+            'url' => $node->toUrl()->toString(),
+          ];
+        }
+      }
+    }
+    $variables['academicos_list'] = $academicos;
+  }
+}

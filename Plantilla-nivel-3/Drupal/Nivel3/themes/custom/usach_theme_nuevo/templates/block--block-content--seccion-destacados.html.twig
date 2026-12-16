@@ -1,0 +1,80 @@
+{#
+/**
+ * @file
+ * Plantilla del bloque Sección Destacados - USACH Nivel 3 (Diseño Nuevo).
+ */
+#}
+<section class="section-destacados-nivel3" id="destacados">
+    <div class="container">
+        <!-- Indicador institucional: DESTACADOS (punto morado) -->
+        <div class="section-header-institutional">
+            <span class="indicator-circle"></span>
+            <span class="indicator-line"></span>
+            <span class="indicator-dot"></span>
+            <h2 class="section-title-institutional">{{ seccion_titulo|default('DESTACADOS')|upper }}</h2>
+        </div>
+
+        <div class="destacados-asymm-grid">
+            <!-- Columna Izquierda: Banner Principal Grande con marco perimetral -->
+            <div class="destacado-col-large">
+                {% if destacado_1_url %}
+                    <a href="{{ destacado_1_url }}" class="destacado-large-frame" title="{{ destacado_1_alt|default('Destacado Principal') }}">
+                        <div class="destacado-large-img-wrap">
+                            <img src="{{ destacado_1_img }}" alt="{{ destacado_1_alt|default('Destacado Principal') }}" class="destacado-large-img">
+                        </div>
+                    </a>
+                {% elseif destacado_1_img %}
+                    <div class="destacado-large-frame">
+                        <div class="destacado-large-img-wrap">
+                            <img src="{{ destacado_1_img }}" alt="{{ destacado_1_alt|default('Destacado Principal') }}" class="destacado-large-img">
+                        </div>
+                    </div>
+                {% elseif content.field_imagen_1|render %}
+                    <div class="destacado-large-frame">
+                        <div class="destacado-large-img-wrap">
+                            {{ content.field_imagen_1 }}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Columna Derecha: 2 Banners Secundarios Horizontales Apilados -->
+            <div class="destacados-small-stack">
+                <!-- Destacado 2 (Superior) -->
+                {% if destacado_2_url %}
+                    <a href="{{ destacado_2_url }}" class="destacado-small-card" title="{{ destacado_2_alt|default('Destacado 2') }}">
+                        <img src="{{ destacado_2_img }}" alt="{{ destacado_2_alt|default('Destacado 2') }}" class="destacado-small-img">
+                    </a>
+                {% elseif destacado_2_img %}
+                    <div class="destacado-small-card">
+                        <img src="{{ destacado_2_img }}" alt="{{ destacado_2_alt|default('Destacado 2') }}" class="destacado-small-img">
+                    </div>
+                {% elseif content.field_imagen_2|render %}
+                    <div class="destacado-small-card">
+                        {{ content.field_imagen_2 }}
+                    </div>
+                {% endif %}
+
+                <!-- Destacado 3 (Inferior) -->
+                {% if destacado_3_url %}
+                    <a href="{{ destacado_3_url }}" class="destacado-small-card" title="{{ destacado_3_alt|default('Destacado 3') }}">
+                        <img src="{{ destacado_3_img }}" alt="{{ destacado_3_alt|default('Destacado 3') }}" class="destacado-small-img">
+                    </a>
+                {% elseif destacado_3_img %}
+                    <div class="destacado-small-card">
+                        <img src="{{ destacado_3_img }}" alt="{{ destacado_3_alt|default('Destacado 3') }}" class="destacado-small-img">
+                    </div>
+                {% elseif content.field_imagen_3|render %}
+                    <div class="destacado-small-card">
+                        {{ content.field_imagen_3 }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Botón inferior centrado + Ver Más -->
+        <div class="destacados-actions-center">
+            <a href="{{ enlace_ver_mas|default('#') }}" class="btn-orange-pill">+ Ver Más</a>
+        </div>
+    </div>
+</section>

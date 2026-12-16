@@ -1,0 +1,57 @@
+<section class="usach-seccion usach-seccion--{{ tipo }}">
+  <h2 class="usach-seccion__titulo">{{ titulo }}</h2>
+  {% if elementos is empty %}
+    <p>{{ 'Aún no hay contenido en esta sección.'|t }}</p>
+  {% elseif tipo == 'faq' %}
+    <div class="usach-seccion__preguntas">
+      {% for item in elementos %}
+        <details>
+          <summary>{{ item.titulo }}</summary>
+          <p>{{ item.detalle }}</p>
+        </details>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="usach-seccion__grilla">
+      {% for item in elementos %}
+        {% if tipo == 'alianzas' %}
+          <div class="usach-seccion__logo">
+            {% if item.enlace_url %}<a href="{{ item.enlace_url }}">{% endif %}
+            {% if item.imagen_url %}
+              <img src="{{ item.imagen_url }}" alt="{{ item.titulo }}" loading="lazy">
+            {% else %}
+              <span>{{ item.titulo }}</span>
+            {% endif %}
+            {% if item.enlace_url %}</a>{% endif %}
+          </div>
+        {% elseif tipo == 'actividades' %}
+          <article class="usach-seccion__actividad">
+            {% if item.imagen_url %}
+              <img src="{{ item.imagen_url }}" alt="" loading="lazy">
+            {% endif %}
+            <div class="usach-seccion__datos">
+              {% if item.fecha %}<p class="usach-seccion__fecha">{{ item.fecha }}</p>{% endif %}
+              <h3>{{ item.titulo }}</h3>
+              {% if item.detalle %}<p>{{ item.detalle }}</p>{% endif %}
+              {% if item.enlace_url %}<a href="{{ item.enlace_url }}">{{ 'Ver actividad'|t }}</a>{% endif %}
+            </div>
+          </article>
+        {% elseif tipo == 'biblioteca' %}
+          <article class="usach-seccion__recurso">
+            <h3>
+              {% if item.enlace_url %}<a href="{{ item.enlace_url }}">{% endif %}
+              {{ item.titulo }}
+              {% if item.enlace_url %}</a>{% endif %}
+            </h3>
+            {% if item.detalle %}<p>{{ item.detalle }}</p>{% endif %}
+          </article>
+        {% else %}
+          <article class="usach-seccion__indicador">
+            <strong>{{ item.valor }}</strong>
+            <h3>{{ item.titulo }}</h3>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>

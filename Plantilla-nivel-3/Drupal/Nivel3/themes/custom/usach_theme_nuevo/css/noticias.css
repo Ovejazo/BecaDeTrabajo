@@ -1,0 +1,696 @@
+/* ==========================================================================
+   SECCIÓN NOTICIAS INSTITUCIONAL - TECNOLÓGICO NIVEL 3 (DISEÑO NUEVO)
+   ========================================================================== */
+
+.section-noticias-nivel3 {
+    padding: 50px 0 65px;
+    background-color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-noticias-nivel3 .container {
+    position: relative;
+}
+
+/* Marca de agua institucional del León USACH */
+.section-noticias-nivel3 .container::before {
+    content: "";
+    position: absolute;
+    top: -25px;
+    left: -60px;
+    width: 250px;
+    height: 310px;
+    background-image: url('../images/leon.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top left;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- ENCABEZADO INSTITUCIONAL CON BULLET NARANJA --- */
+.section-noticias-nivel3 .section-header-institutional,
+.section-header-institutional {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 1;
+}
+
+.section-noticias-nivel3 .header-indicator,
+.header-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    position: relative;
+}
+
+.section-noticias-nivel3 .indicator-circle,
+.indicator-circle {
+    width: 36px !important;
+    height: 36px !important;
+    background-color: var(--usach-orange, #ea7600) !important;
+    border-radius: 50% !important;
+    display: inline-block !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.section-noticias-nivel3 .indicator-line,
+.indicator-line {
+    width: 34px !important;
+    height: 2.5px !important;
+    background-color: #475569 !important;
+    display: inline-block !important;
+    margin-left: -18px !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.section-noticias-nivel3 .indicator-dot,
+.indicator-dot {
+    width: 8px !important;
+    height: 8px !important;
+    background-color: #475569 !important;
+    border-radius: 50% !important;
+    display: inline-block !important;
+    flex-shrink: 0 !important;
+    margin-left: -2px !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.section-noticias-nivel3 .section-title-institutional,
+.section-title-institutional {
+    font-family: var(--font-heading, "Montserrat", "Open Sans", sans-serif) !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    letter-spacing: 3.5px !important;
+    text-transform: uppercase !important;
+    color: #2b3640 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
+
+/* --- GRILLA ASIMÉTRICA DE NOTICIAS (1 GRANDE + 2 APILADAS) --- */
+.noticias-asymm-grid {
+    display: grid !important;
+    grid-template-columns: 1.15fr 1fr !important;
+    gap: 28px !important;
+    margin-bottom: 35px !important;
+    align-items: stretch;
+}
+
+/* Enlace general de cada tarjeta */
+.noticia-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* 1. TARJETA GRANDE IZQUIERDA (OSCURA INSTITUCIONAL) */
+.noticia-large-card {
+    background-color: #394049 !important;
+    border: 2px solid #394049 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12) !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.noticia-large-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+.noticia-large-img-wrap {
+    margin: 5px auto 0 auto !important;
+    width: calc(100% - 10px) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    flex: 1 1 auto;
+    min-height: 290px;
+    max-height: 380px;
+    background-color: #394049;
+}
+
+.noticia-large-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    border-radius: 10px !important;
+    transition: transform 0.4s ease !important;
+}
+
+.noticia-large-card:hover .noticia-large-img {
+    transform: scale(1.03);
+}
+
+.noticia-large-body {
+    padding: 14px 16px 20px !important;
+    background-color: #394049 !important;
+    color: #ffffff !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+.noticia-large-title {
+    font-family: var(--font-body, "Open Sans", Arial, sans-serif) !important;
+    font-size: 17.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+    letter-spacing: -0.2px;
+}
+
+.noticia-large-title a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* 2. COLUMNA DERECHA: 2 TARJETAS SECUNDARIAS VERTICALES */
+.noticias-small-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 22px !important;
+    height: 100% !important;
+}
+
+.noticia-secondary-card,
+.noticia-horizontal-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05) !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.noticia-secondary-card:hover,
+.noticia-horizontal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.noticia-sec-img-wrap,
+.noticia-h-img {
+    margin: 10px auto 0 auto !important;
+    width: calc(100% - 20px) !important;
+    height: 145px !important;
+    min-height: 145px !important;
+    max-height: 150px !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    display: block !important;
+}
+
+.noticia-sec-img-wrap img,
+.noticia-sec-img,
+.noticia-h-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    border-radius: 10px !important;
+    transition: transform 0.4s ease;
+}
+
+.noticia-secondary-card:hover .noticia-sec-img-wrap img,
+.noticia-secondary-card:hover .noticia-sec-img,
+.noticia-horizontal-card:hover .noticia-h-img {
+    transform: scale(1.03);
+}
+
+.noticia-sec-body,
+.noticia-h-body {
+    padding: 14px 18px 18px !important;
+    background-color: #ffffff !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    flex-grow: 1 !important;
+}
+
+.noticia-sec-title,
+.noticia-h-title {
+    font-family: var(--font-body, "Open Sans", Arial, sans-serif) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: #2b3640 !important;
+    margin: 0 !important;
+    letter-spacing: -0.15px;
+}
+
+.noticia-sec-title a,
+.noticia-h-title a {
+    color: #2b3640 !important;
+    text-decoration: none !important;
+}
+
+/* Ocultar fechas y botones antiguos dentro de las tarjetas */
+.noticia-date-teal,
+.noticia-large-body .btn-usach-pill,
+.noticia-h-body .btn-usach-pill {
+    display: none !important;
+}
+
+/* 3. BOTÓN INFERIOR CENTRADO "+ VER MÁS" NARANJA */
+.noticias-actions-center {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.btn-orange-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    background-color: var(--usach-orange, #ea7600) !important;
+    color: #ffffff !important;
+    font-family: var(--font-body, "Open Sans", Arial, sans-serif) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 10px 32px !important;
+    border-radius: 50px !important;
+    text-decoration: none !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(234, 118, 0, 0.35) !important;
+    transition: all 0.25s ease !important;
+    cursor: pointer;
+}
+
+.btn-orange-pill:hover {
+    background-color: #d66700 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(234, 118, 0, 0.45) !important;
+    color: #ffffff !important;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+    .section-noticias-nivel3 .container::before {
+        left: -30px;
+        top: -15px;
+        width: 190px;
+        height: 240px;
+        opacity: 0.6;
+    }
+    .noticias-asymm-grid {
+        grid-template-columns: 1fr !important;
+        gap: 22px !important;
+    }
+    .noticia-large-img-wrap {
+        min-height: 240px;
+    }
+}
+
+/* ==========================================================================
+   GRILLA DE NOTICIAS DE 3 EN 3 (VISTAS DRUPAL) - ESTÁNDAR USACH
+   ========================================================================== */
+
+/* 1. Contenedor en 3 columnas iguales */
+.views-view-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 30px !important;
+    width: 100% !important;
+}
+
+/* Rompe las filas rígidas de Drupal para que fluyan de 3 en 3 */
+.views-view-grid .views-row {
+    display: contents !important;
+}
+
+/* 2. Tarjeta blanca con sombra y esquinas redondeadas */
+.views-view-grid .views-col {
+    width: 100% !important;
+    float: none !important;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 22px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.views-view-grid .views-col:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+}
+
+/* 3. Imagen arriba ajustada al ancho */
+.views-view-grid .views-field-field-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.views-view-grid .views-field-field-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.views-view-grid .views-col:hover .views-field-field-image img {
+    transform: scale(1.03);
+}
+
+/* 4. Márgenes internos de los textos */
+.views-view-grid .views-field-created,
+.views-view-grid .views-field-title,
+.views-view-grid .views-field-body,
+.views-view-grid .views-field-view-node {
+    padding: 0 22px;
+}
+
+/* 5. Fecha en color naranja */
+.views-view-grid .views-field-created {
+    color: #ea580c;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* 6. Título en verde azulado USACH */
+.views-view-grid .views-field-title {
+    margin-bottom: 12px;
+}
+
+.views-view-grid .views-field-title a {
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: #00A499;
+    text-decoration: none;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+}
+
+.views-view-grid .views-field-title a:hover {
+    color: #007d75;
+}
+
+/* 7. Resumen o bajada en gris */
+.views-view-grid .views-field-body {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* 8. Botón «LEER MÁS» institucional */
+.views-view-grid .views-field-view-node {
+    margin-top: auto;
+}
+
+.views-view-grid .views-field-view-node a {
+    display: inline-block;
+    background-color: #00A499;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s ease;
+}
+
+.views-view-grid .views-field-view-node a:hover {
+    background-color: #00877e;
+}
+
+/* 9. Paginador centrado abajo */
+.pager {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 40px;
+    list-style: none;
+    padding: 0;
+}
+
+.pager__item a,
+.pager__item.is-active a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+
+.pager__item.is-active a {
+    background-color: #00A499;
+    border-color: #00A499;
+    color: #ffffff;
+}
+
+/* 10. Responsive: 2 columnas en tablet y 1 en celular */
+@media (max-width: 992px) {
+    .views-view-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .views-view-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* ==========================================================================
+   DETALLE DE ARTÍCULO / NOTICIA INDIVIDUAL (node--article.html.twig)
+   ========================================================================== */
+
+/* Contenedor principal de lectura editorial */
+.article-single-detail {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 10px 0 50px;
+}
+
+/* Enlace superior «Volver a Noticias» */
+.article-top-nav {
+    margin-bottom: 25px;
+}
+
+.article-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #00A499;
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.article-back-link:hover {
+    color: #007d75;
+    transform: translateX(-4px);
+}
+
+/* Encabezado editorial */
+.article-header {
+    margin-bottom: 24px;
+}
+
+.article-meta-badges {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.badge-tag-category {
+    background-color: #e6f6f5;
+    color: #00A499;
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 5px 14px;
+    border-radius: 20px;
+}
+
+.article-date-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #ea580c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.article-title {
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1e293b;
+    line-height: 1.25;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .article-title {
+        font-size: 1.75rem;
+    }
+}
+
+/* Imagen Destacada */
+.article-featured-media {
+    width: 100%;
+    max-height: 480px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 25px 0 35px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.article-featured-media img,
+.article-featured-media .field__item img {
+    width: 100%;
+    height: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Cuerpo de la noticia */
+.article-body-content {
+    font-family: var(--font-body, "Open Sans", sans-serif);
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: #334155;
+}
+
+.article-body-content p {
+    margin-bottom: 22px;
+}
+
+.article-body-content h2,
+.article-body-content h3 {
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    color: #00A499;
+    font-weight: 700;
+    margin: 35px 0 15px;
+}
+
+.article-body-content blockquote {
+    border-left: 4px solid #00A499;
+    background: #f8fafc;
+    padding: 18px 24px;
+    margin: 28px 0;
+    font-style: italic;
+    color: #475569;
+    border-radius: 0 8px 8px 0;
+}
+
+.article-body-content a {
+    color: #00A499;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.article-body-content a:hover {
+    color: #007d75;
+}
+
+/* Etiquetas (Tags) como pills estilizados */
+.article-tags-wrapper {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.article-tags-label {
+    font-family: var(--font-heading, "Montserrat", sans-serif);
+    font-weight: 700;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.article-tags-list .field--name-field-tags .field__items,
+.article-tags-list .field__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.article-tags-list .field--name-field-tags .field__label {
+    display: none;
+}
+
+.article-tags-list .field__item a {
+    display: inline-block;
+    padding: 5px 14px;
+    background: #f1f5f9;
+    color: #00A499;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.article-tags-list .field__item a:hover {
+    background: #00A499;
+    color: #ffffff;
+}
+
+/* Barra inferior de navegación */
+.article-footer-nav {
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Ocultar formulario de comentarios en noticias institucionales */
+.article-single-detail .field--name-comment,
+.article-single-detail .comment-form,
+.article-single-detail .node__comments,
+.article-single-detail #comment-form-wrapper {
+    display: none !important;
+}

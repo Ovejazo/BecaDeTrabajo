@@ -1,0 +1,48 @@
+{#
+/**
+ * @file
+ * Filas de la vista Noticias - USACH Nivel 3 (Diseño Institucional Tecnológico).
+ *
+ * Variables disponibles:
+ * - noticias_list: Arreglo procesado en el preprocess del tema con datos dinámicos.
+ * - rows: Filas estándar de Drupal Views si no se procesan en preprocess.
+ */
+#}
+<div class="noticias-asymm-grid">
+  {% if noticias_list is not empty %}
+    {# 1. Noticia Grande (Izquierda) - Destacada oscura #}
+    {% set primera = noticias_list[0] %}
+    <article class="noticia-large-card">
+        <a href="{{ primera.url }}" class="noticia-card-link" aria-label="{{ primera.title }}">
+            <div class="noticia-large-img-wrap">
+                <img src="{{ primera.image }}" alt="{{ primera.title }}" class="noticia-large-img">
+            </div>
+            <div class="noticia-large-body">
+                <h3 class="noticia-large-title">{{ primera.title }}</h3>
+            </div>
+        </a>
+    </article>
+
+    {# 2. Noticias Pequeñas Apiladas (Derecha) - 2da y 3ra #}
+    {% if noticias_list|length > 1 %}
+      <div class="noticias-small-stack">
+        {% for noticia in noticias_list|slice(1, 2) %}
+          <article class="noticia-secondary-card">
+              <a href="{{ noticia.url }}" class="noticia-card-link" aria-label="{{ noticia.title }}">
+                  <div class="noticia-sec-img-wrap">
+                      <img src="{{ noticia.image }}" alt="{{ noticia.title }}" class="noticia-sec-img">
+                  </div>
+                  <div class="noticia-sec-body">
+                      <h4 class="noticia-sec-title">{{ noticia.title }}</h4>
+                  </div>
+              </a>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% else %}
+    {% for row in rows %}
+      {{ row.content }}
+    {% endfor %}
+  {% endif %}
+</div>

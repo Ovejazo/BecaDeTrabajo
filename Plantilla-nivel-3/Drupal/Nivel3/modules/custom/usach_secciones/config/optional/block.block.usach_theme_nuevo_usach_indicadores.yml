@@ -1,0 +1,32 @@
+langcode: es
+status: false
+dependencies:
+  module:
+    - usach_secciones
+  theme:
+    - usach_theme_nuevo
+id: usach_theme_nuevo_usach_indicadores
+theme: usach_theme_nuevo
+region: modulos_opcionales
+weight: 2
+provider: null
+plugin: 'usach_seccion:indicadores'
+settings:
+  id: 'usach_seccion:indicadores'
+  label: Indicadores
+  label_display: ''
+  provider: usach_secciones
+  items:
+    -
+      titulo: 'Actividades (muestra)'
+      valor: '130'
+    -
+      titulo: 'Participantes (muestra)'
+      valor: '180'
+    -
+      titulo: 'Proyectos (muestra)'
+      valor: '140'
+    -
+      titulo: 'Publicaciones (muestra)'
+      valor: '130'
+visibility: {  }

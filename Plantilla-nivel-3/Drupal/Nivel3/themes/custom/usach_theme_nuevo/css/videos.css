@@ -1,0 +1,229 @@
+/* ==========================================================================
+   SECCIÓN VIDEOS INSTITUCIONAL - TECNOLÓGICO NIVEL 3 (DISEÑO NUEVO)
+   ========================================================================== */
+
+.section-videos-nivel3 {
+    padding: 50px 0 65px;
+    background-color: #ffffff;
+}
+
+/* --- ENCABEZADO INSTITUCIONAL VIDEOS (INDICADOR GRIS AZULADO) --- */
+.section-videos-nivel3 .section-header-institutional {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.section-videos-nivel3 .indicator-circle {
+    width: 18px;
+    height: 18px;
+    background-color: #64748b; /* Azul pizarra grisáceo institucional para Videos */
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.section-videos-nivel3 .indicator-line {
+    width: 22px;
+    height: 2px;
+    background-color: #64748b;
+    display: inline-block;
+}
+
+.section-videos-nivel3 .indicator-dot {
+    width: 5px;
+    height: 5px;
+    background-color: #64748b;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.section-videos-nivel3 .section-title-institutional {
+    font-family: var(--font-heading, "Montserrat", "Open Sans", sans-serif);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #2b3640;
+    margin: 0;
+    line-height: 1;
+}
+
+/* --- GRILLA DE 2 VIDEOS EN PARALELO --- */
+.videos-nivel3-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 28px !important;
+    margin-bottom: 35px !important;
+    align-items: stretch;
+}
+
+/* Enlace contenedor de toda la tarjeta */
+.video-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Tarjeta individual de video */
+.video-n3-card {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+    height: 100% !important;
+}
+
+.video-n3-card:hover {
+    transform: translateY(-4px) !important;
+}
+
+/* 1. TARJETA CLARA (IMPAR / IZQUIERDA): Fondo blanco con borde sutil */
+.video-n3-card:nth-child(odd),
+.video-n3-card.card-light {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+    color: #2b3640 !important;
+}
+
+.video-n3-card:nth-child(odd):hover,
+.video-n3-card.card-light:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.video-n3-card:nth-child(odd) .video-n3-title,
+.video-n3-card.card-light .video-n3-title,
+.video-n3-card:nth-child(odd) .video-n3-title a,
+.video-n3-card.card-light .video-n3-title a {
+    color: #2b3640 !important;
+}
+
+/* 2. TARJETA OSCURA (PAR / DERECHA): Fondo pizarra institucional #2b3640 */
+.video-n3-card:nth-child(even),
+.video-n3-card.card-dark {
+    background-color: #2b3640 !important;
+    border: 1px solid #2b3640 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    color: #ffffff !important;
+}
+
+.video-n3-card:nth-child(even):hover,
+.video-n3-card.card-dark:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+.video-n3-card:nth-child(even) .video-n3-title,
+.video-n3-card.card-dark .video-n3-title,
+.video-n3-card:nth-child(even) .video-n3-title a,
+.video-n3-card.card-dark .video-n3-title a {
+    color: #ffffff !important;
+}
+
+/* Thumbnail del video */
+.video-n3-thumb-wrapper {
+    position: relative !important;
+    width: 100% !important;
+    height: 270px !important;
+    min-height: 260px !important;
+    max-height: 290px !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    background-color: #0f172a !important;
+}
+
+.video-n3-thumb {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    transition: transform 0.4s ease !important;
+}
+
+.video-n3-card:hover .video-n3-thumb {
+    transform: scale(1.03) !important;
+}
+
+/* Botón de reproducción de YouTube rojo centrado */
+.video-play-red-btn {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 58px !important;
+    height: 40px !important;
+    background: #e62117 !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35) !important;
+    transition: transform 0.2s ease, background-color 0.2s ease !important;
+    pointer-events: none;
+}
+
+.video-n3-card:hover .video-play-red-btn {
+    transform: translate(-50%, -50%) scale(1.08) !important;
+    background: #cc1810 !important;
+}
+
+.video-play-red-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+    fill: #ffffff !important;
+    margin-left: 2px !important;
+}
+
+/* Cuerpo de texto inferior */
+.video-n3-body {
+    padding: 22px 26px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    flex-grow: 1 !important;
+}
+
+.video-n3-title {
+    font-family: var(--font-body, "Open Sans", Arial, sans-serif) !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+    letter-spacing: -0.15px;
+}
+
+.video-n3-title a {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+/* Ocultar botones antiguos dentro de las tarjetas */
+.video-n3-card .btn-usach-pill,
+.video-n3-card .btn-orange-outline {
+    display: none !important;
+}
+
+/* Botón inferior "+ Ver Más" */
+.videos-actions-center {
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+    .videos-nivel3-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+    }
+    .video-n3-thumb-wrapper {
+        height: 220px !important;
+        min-height: 220px !important;
+    }
+}

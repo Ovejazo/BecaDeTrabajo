@@ -1,0 +1,388 @@
+/* ==========================================================================
+   SECCIÓN ACTIVIDADES INSTITUCIONAL - TECNOLÓGICO NIVEL 3 (DISEÑO NUEVO)
+   ========================================================================== */
+
+.section-actividades-nivel3,
+.section-actividades {
+    padding: 55px 0 70px !important;
+    background-color: #ffffff !important;
+}
+
+/* --- 1. ENCABEZADO INSTITUCIONAL ACTIVIDADES (INDICADOR NARANJA/TERRACOTA) --- */
+.section-actividades-nivel3 .section-header-institutional,
+.section-actividades .section-header-institutional {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.section-actividades-nivel3 .indicator-circle,
+.section-actividades .indicator-circle {
+    width: 18px;
+    height: 18px;
+    background-color: #ea7600; /* Naranja / Terracota institucional para Actividades */
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.section-actividades-nivel3 .indicator-line,
+.section-actividades .indicator-line {
+    width: 22px;
+    height: 2px;
+    background-color: #64748b;
+    display: inline-block;
+}
+
+.section-actividades-nivel3 .indicator-dot,
+.section-actividades .indicator-dot {
+    width: 5px;
+    height: 5px;
+    background-color: #64748b;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.section-actividades-nivel3 .section-title-institutional,
+.section-actividades .section-title-institutional {
+    font-family: var(--font-heading, "Montserrat", "Open Sans", sans-serif);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #2b3640;
+    margin: 0;
+    line-height: 1;
+}
+
+/* --- 2. GRILLA DE 2 COLUMNAS CON ESPACIO PARA AFICHE SOBRESALIENTE --- */
+.actividades-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 40px !important;
+    margin-bottom: 40px !important;
+    align-items: center;
+    padding-left: 10px; /* Margen para el afiche que sobresale a la izquierda */
+}
+
+/* Contenedor relativo de cada actividad (aglrupa el afiche y la tarjeta con texto) */
+.actividad-item {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 250px !important;
+}
+
+/* --- 3. AFICHE / PÓSTER FLOTANTE SOBRESALIENTE --- */
+/* Sobresale hacia la izquierda y también por arriba y por abajo de la tarjeta */
+.actividad-poster-wrap {
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 172px !important;
+    height: 242px !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22) !important;
+    z-index: 3 !important;
+    flex-shrink: 0 !important;
+    background-color: #ffffff !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.actividad-poster-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    border-radius: 14px !important;
+}
+
+.actividad-item:hover .actividad-poster-wrap {
+    transform: translateY(-53%) scale(1.025) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* --- 4. CUADRO CON TEXTO (CURVAS PRONUNCIADAS EN CADA ESQUINA) --- */
+.actividad-card {
+    margin-left: 48px !important; /* Desplaza el cuadro para que el afiche quede parcialmente fuera */
+    width: calc(100% - 48px) !important;
+
+    /* Curvatura amplia y suave para cada una de las esquinas */
+    border-radius: 34px !important;
+    border-top-left-radius: 75px !important;
+    border-top-right-radius: 20px !important;
+    border-bottom-right-radius: 75px !important;
+    border-bottom-left-radius: 20px !important;
+
+    overflow: hidden !important;
+    padding: 28px 28px 28px 145px !important; /* Espacio interno para que el texto no toque el afiche */
+    min-height: 206px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    position: relative !important;
+    z-index: 1 !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+    text-decoration: none !important;
+}
+
+.actividad-item:hover .actividad-card {
+    transform: translateY(-3px) !important;
+}
+
+/* 1. TARJETA OSCURA (1ra Actividad - Izquierda) */
+.actividad-card.actividad-card-dark,
+.actividad-item:nth-child(odd) .actividad-card {
+    background-color: #2b3640 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14) !important;
+}
+
+.actividad-item:nth-child(odd):hover .actividad-card {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22) !important;
+}
+
+.actividad-card.actividad-card-dark .actividad-title,
+.actividad-item:nth-child(odd) .actividad-title {
+    color: #ffffff !important;
+}
+
+.actividad-card.actividad-card-dark .actividad-date-text,
+.actividad-item:nth-child(odd) .actividad-date-text {
+    color: #ffffff !important;
+}
+
+.actividad-card.actividad-card-dark .actividad-desc,
+.actividad-item:nth-child(odd) .actividad-desc {
+    color: #cbd5e1 !important;
+}
+
+.actividad-card.actividad-card-dark .actividad-cal-icon path,
+.actividad-item:nth-child(odd) .actividad-cal-icon path {
+    stroke: #ffffff !important;
+}
+
+.actividad-card.actividad-card-dark .actividad-btn-pill,
+.actividad-item:nth-child(odd) .actividad-btn-pill {
+    background-color: #f1f5f9 !important;
+    color: #2b3640 !important;
+    border: 2px solid #ea7600 !important; /* Borde naranja/terracota según detalle del mockup */
+}
+
+.actividad-card.actividad-card-dark .actividad-btn-pill:hover,
+.actividad-item:nth-child(odd) .actividad-btn-pill:hover {
+    background-color: #ffffff !important;
+    border-color: #d66700 !important;
+    box-shadow: 0 4px 14px rgba(234, 118, 0, 0.3) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* 2. TARJETA CLARA (2da Actividad - Derecha) */
+.actividad-card.actividad-card-light,
+.actividad-item:nth-child(even) .actividad-card {
+    background-color: #ffffff !important;
+    color: #2b3640 !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06) !important;
+}
+
+.actividad-item:nth-child(even):hover .actividad-card {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12) !important;
+    border-color: #cbd5e1 !important;
+}
+
+.actividad-card.actividad-card-light .actividad-title,
+.actividad-item:nth-child(even) .actividad-title {
+    color: #2b3640 !important;
+}
+
+.actividad-card.actividad-card-light .actividad-date-text,
+.actividad-item:nth-child(even) .actividad-date-text {
+    color: #2b3640 !important;
+}
+
+.actividad-card.actividad-card-light .actividad-desc,
+.actividad-item:nth-child(even) .actividad-desc {
+    color: #64748b !important;
+}
+
+.actividad-card.actividad-card-light .actividad-cal-icon path,
+.actividad-item:nth-child(even) .actividad-cal-icon path {
+    stroke: #2b3640 !important;
+}
+
+.actividad-card.actividad-card-light .actividad-btn-pill,
+.actividad-item:nth-child(even) .actividad-btn-pill {
+    background-color: #ffffff !important;
+    color: #ea7600 !important;
+    border: 2px solid #ea7600 !important;
+}
+
+.actividad-card.actividad-card-light .actividad-btn-pill:hover,
+.actividad-item:nth-child(even) .actividad-btn-pill:hover {
+    background-color: #ea7600 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(234, 118, 0, 0.3) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* --- 5. DETALLES DE TEXTO E ÍCONOS --- */
+.actividad-content-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+
+.actividad-date-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+}
+
+.actividad-cal-icon {
+    width: 20px !important;
+    height: 20px !important;
+    flex-shrink: 0 !important;
+}
+
+.actividad-date-text {
+    font-family: var(--font-heading, "Montserrat", "Open Sans", sans-serif) !important;
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.2px !important;
+}
+
+.actividad-title {
+    font-family: var(--font-heading, "Montserrat", "Open Sans", sans-serif) !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    line-height: 1.25 !important;
+    margin: 0 0 10px 0 !important;
+    letter-spacing: 0.3px !important;
+}
+
+.actividad-desc {
+    font-family: var(--font-body, "Open Sans", Arial, sans-serif) !important;
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    margin: 0 0 16px 0 !important;
+}
+
+.actividad-btn-wrap {
+    display: flex !important;
+}
+
+.actividad-btn-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 7px 24px !important;
+    border-radius: 50px !important;
+    font-family: var(--font-body, "Open Sans", Arial, sans-serif) !important;
+    font-weight: 700 !important;
+    font-size: 13.5px !important;
+    text-decoration: none !important;
+    width: fit-content !important;
+    transition: all 0.25s ease !important;
+    cursor: pointer !important;
+}
+
+/* --- 6. BOTÓN INFERIOR CENTRADO "+ VER MÁS" NARANJA --- */
+.actividades-actions-center {
+    text-align: center !important;
+    margin-top: 15px !important;
+}
+
+.section-actividades-nivel3 .btn-orange-pill,
+.section-actividades .btn-orange-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    background-color: var(--usach-orange, #ea7600) !important;
+    color: #ffffff !important;
+    font-family: var(--font-body, "Open Sans", Arial, sans-serif) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    padding: 10px 32px !important;
+    border-radius: 50px !important;
+    text-decoration: none !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(234, 118, 0, 0.35) !important;
+    transition: all 0.25s ease !important;
+    cursor: pointer;
+}
+
+.section-actividades-nivel3 .btn-orange-pill:hover,
+.section-actividades .btn-orange-pill:hover {
+    background-color: #d66700 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 18px rgba(234, 118, 0, 0.45) !important;
+    color: #ffffff !important;
+}
+
+/* --- 7. RESPONSIVE --- */
+@media (max-width: 992px) {
+    .actividades-grid {
+        grid-template-columns: 1fr !important;
+        gap: 30px !important;
+        padding-left: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .section-actividades-nivel3,
+    .section-actividades {
+        padding: 35px 0 45px !important;
+    }
+
+    .actividades-grid {
+        padding-left: 0;
+    }
+
+    .actividad-item {
+        flex-direction: column !important;
+        align-items: center !important;
+        min-height: auto !important;
+    }
+
+    .actividad-poster-wrap {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        margin-bottom: -35px !important;
+        z-index: 3 !important;
+        width: 160px !important;
+        height: 225px !important;
+    }
+
+    .actividad-item:hover .actividad-poster-wrap {
+        transform: translateY(-3px) scale(1.02) !important;
+    }
+
+    .actividad-card {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 50px 20px 25px !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .actividad-date-row {
+        justify-content: center !important;
+    }
+
+    .actividad-btn-wrap {
+        justify-content: center !important;
+    }
+}

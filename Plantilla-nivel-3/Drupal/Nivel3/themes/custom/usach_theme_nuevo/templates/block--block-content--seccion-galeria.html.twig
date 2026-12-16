@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Plantilla del bloque Sección Galería - USACH Nivel 3 (Diseño Institucional Tecnológico).
+ */
+#}
+<section class="section-galeria-nivel3" id="galeria">
+    <div class="container">
+        <div class="section-header-institutional">
+            <div class="header-indicator">
+                <span class="indicator-circle"></span>
+                <span class="indicator-line"></span>
+                <span class="indicator-dot"></span>
+            </div>
+            <h2 class="section-title-institutional">{{ seccion_titulo|default('GALERÍA')|upper }}</h2>
+        </div>
+
+        <div class="galeria-n3-grid">
+          {% if galeria_destacada is not empty %}
+            {% for foto in galeria_destacada %}
+              <div class="galeria-n3-card {{ loop.index == 2 ? 'card-dark' : 'card-light' }}">
+                  <a href="{{ foto.url }}" class="galeria-card-link" aria-label="{{ foto.title }}">
+                      <div class="galeria-n3-thumb-wrap">
+                          <img src="{{ foto.image }}" alt="{{ foto.title }}" class="galeria-n3-thumb">
+                      </div>
+                      <div class="galeria-n3-body">
+                          <p class="galeria-n3-caption">{{ foto.title }}</p>
+                      </div>
+                  </a>
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+
+        <div class="galeria-actions-center">
+            <a href="#toda-la-galeria" class="btn-usach-pill btn-orange-pill">
+                + Ver Más
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,33 @@
+# Dependencias y archivos generados por Composer.
+/core/
+/vendor/
+/profiles/
+/.csslintrc
+/.editorconfig
+/.eslintignore
+/.eslintrc.json
+/.gitattributes
+/.ht.router.php
+/.htaccess
+/autoload.php
+/autoload_runtime.php
+/example.gitignore
+/index.php
+/INSTALL.txt
+/LICENSE.txt
+/README.md
+/robots.txt
+/update.php
+/web.config
+/modules/README.txt
+/themes/README.txt
+
+# Estado local de Drupal y de DDEV.
+/sites/
+/.ddev/*
+!/.ddev/config.yaml
+.env
+.env.*
+*.sql
+*.sql.gz
+*.dump

@@ -1,0 +1,51 @@
+{#
+/**
+ * @file
+ * Plantilla de página general - USACH Nivel 3.
+ */
+#}
+
+{% include directory ~ '/templates/header.html.twig' %}
+
+<main id="main-content" style="padding: 40px 0 60px; min-height: 60vh;">
+    <div class="container">
+        {% if page.sidebar_first %}
+            <div class="layout-with-sidebar">
+                <aside class="sidebar-first" aria-label="Menú de sección">
+                    {{ page.sidebar_first }}
+                </aside>
+                <section class="main-content-column">
+                    {% if page_title %}
+                        <h1 class="page-title">{{ page_title }}</h1>
+                    {% endif %}
+                    {{ page.content }}
+                </section>
+            </div>
+        {% else %}
+            {% if page_title %}
+                <h1 class="page-title">{{ page_title }}</h1>
+            {% endif %}
+            {{ page.content }}
+        {% endif %}
+    </div>
+</main>
+
+{% if page.footer %}
+    {{ page.footer }}
+{% else %}
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <img src="{{ base_path ~ directory }}/images/Logo-Comunicaciones.png" alt="Dirección General de Comunicaciones y Medios" class="footer-logo-img">
+            </div>
+
+            <div>
+                <img src="{{ base_path ~ directory }}/images/dei-logo.DsjmdWoQ.png" alt="Dirección Estratégica Informática" class="footer-logo-img">
+            </div>
+
+            <div class="footer-seal-block">
+                <img src="{{ base_path ~ directory }}/images/acreditacion-scaled-1.png" alt="Acreditación CNA 7 años" class="footer-logo-img">
+            </div>
+        </div>
+    </footer>
+{% endif %}

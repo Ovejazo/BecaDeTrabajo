@@ -1,0 +1,20 @@
+[
+  {
+    "fecha": "2026-04-19",
+    "fecha_texto": "19 - 21 de Abril",
+    "titulo": "OLIMPIADA UNIVERSITARIA",
+    "descripcion": "Aquí puede ir una descripción corta...",
+    "afiche": "images/actividad-olimpiadas.svg",
+    "boton_texto": "Ver Formulario",
+    "enlace": "#"
+  },
+  {
+    "fecha": "2026-09-12",
+    "fecha_texto": "12-13 de Septiembre",
+    "titulo": "FERIA ROPA USADA",
+    "descripcion": "Aquí puede ir una descripción corta...",
+    "afiche": "images/actividad-feria.svg",
+    "boton_texto": "Ver Bases",
+    "enlace": "#"
+  }
+]

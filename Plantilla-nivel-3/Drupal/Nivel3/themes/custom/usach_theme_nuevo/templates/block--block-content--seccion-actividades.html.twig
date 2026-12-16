@@ -1,0 +1,136 @@
+{#
+/**
+ * @file
+ * Plantilla del bloque Sección Actividades - USACH Nivel 3 (Diseño Nuevo con Afiche Sobresaliente).
+ */
+#}
+<section class="section-actividades-nivel3" id="actividades">
+    <div class="container">
+        <!-- Indicador institucional: ACTIVIDADES (círculo naranja institucional) -->
+        <div class="section-header-institutional">
+            <span class="indicator-circle"></span>
+            <span class="indicator-line"></span>
+            <span class="indicator-dot"></span>
+            <h2 class="section-title-institutional">{{ seccion_titulo|default('ACTIVIDADES')|upper }}</h2>
+        </div>
+
+        <div class="actividades-grid">
+            {% if actividades_proximas is not empty %}
+                {% for act in actividades_proximas %}
+                    {% set is_odd = loop.index is odd %}
+                    <div class="actividad-item">
+                        <!-- Afiche / Flyer del evento (sobresale a la izquierda y por los bordes) -->
+                        <div class="actividad-poster-wrap">
+                            {% if act.afiche %}
+                                <img src="{{ act.afiche }}" alt="{{ act.titulo }}" class="actividad-poster-img">
+                            {% else %}
+                                <img src="{{ base_path ~ directory }}/images/{{ is_odd ? 'actividad-olimpiadas.svg' : 'actividad-feria.svg' }}" alt="{{ act.titulo }}" class="actividad-poster-img">
+                            {% endif %}
+                        </div>
+
+                        <!-- Cuadro con texto de bordes bien redondeados -->
+                        <div class="actividad-card {{ is_odd ? 'actividad-card-dark' : 'actividad-card-light' }}">
+                            <div class="actividad-content-wrap">
+                                <!-- Fila de Fecha con Icono Calendario SVG -->
+                                <div class="actividad-date-row">
+                                    <svg class="actividad-cal-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="3" y="4" width="18" height="18" rx="4" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M16 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M8 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M3 9H21" stroke="currentColor" stroke-width="2"/>
+                                        <circle cx="7.5" cy="13" r="1.1" fill="currentColor"/>
+                                        <circle cx="12" cy="13" r="1.1" fill="currentColor"/>
+                                        <circle cx="16.5" cy="13" r="1.1" fill="currentColor"/>
+                                        <circle cx="7.5" cy="17" r="1.1" fill="currentColor"/>
+                                        <circle cx="12" cy="17" r="1.1" fill="currentColor"/>
+                                        <circle cx="16.5" cy="17" r="1.1" fill="currentColor"/>
+                                    </svg>
+                                    <span class="actividad-date-text">{{ act.fecha_texto|default(act.dia ~ ' ' ~ act.mes) }}</span>
+                                </div>
+
+                                <!-- Título -->
+                                <h3 class="actividad-title">{{ act.titulo|default(act.title) }}</h3>
+
+                                <!-- Descripción breve -->
+                                <p class="actividad-desc">{{ act.descripcion|default('Aquí puede ir una descripción corta...') }}</p>
+
+                                <!-- Botón píldora de acción -->
+                                <div class="actividad-btn-wrap">
+                                    <a href="{{ act.enlace|default(act.url|default('#')) }}" class="actividad-btn-pill">
+                                        {{ act.boton_texto|default('Ver Formulario') }}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <!-- Respaldo idéntico al mockup -->
+                <div class="actividad-item">
+                    <div class="actividad-poster-wrap">
+                        <img src="{{ base_path ~ directory }}/images/actividad-olimpiadas.svg" alt="Olimpiada Universitaria" class="actividad-poster-img">
+                    </div>
+                    <div class="actividad-card actividad-card-dark">
+                        <div class="actividad-content-wrap">
+                            <div class="actividad-date-row">
+                                <svg class="actividad-cal-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="4" width="18" height="18" rx="4" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M16 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M8 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M3 9H21" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="7.5" cy="13" r="1.1" fill="currentColor"/>
+                                    <circle cx="12" cy="13" r="1.1" fill="currentColor"/>
+                                    <circle cx="16.5" cy="13" r="1.1" fill="currentColor"/>
+                                    <circle cx="7.5" cy="17" r="1.1" fill="currentColor"/>
+                                    <circle cx="12" cy="17" r="1.1" fill="currentColor"/>
+                                    <circle cx="16.5" cy="17" r="1.1" fill="currentColor"/>
+                                </svg>
+                                <span class="actividad-date-text">19 - 21 de Abril</span>
+                            </div>
+                            <h3 class="actividad-title">OLIMPIADA UNIVERSITARIA</h3>
+                            <p class="actividad-desc">Aquí puede ir una descripción corta...</p>
+                            <div class="actividad-btn-wrap">
+                                <a href="#" class="actividad-btn-pill">Ver Formulario</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actividad-item">
+                    <div class="actividad-poster-wrap">
+                        <img src="{{ base_path ~ directory }}/images/actividad-feria.svg" alt="Feria Ropa Usada" class="actividad-poster-img">
+                    </div>
+                    <div class="actividad-card actividad-card-light">
+                        <div class="actividad-content-wrap">
+                            <div class="actividad-date-row">
+                                <svg class="actividad-cal-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="4" width="18" height="18" rx="4" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M16 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M8 2V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M3 9H21" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="7.5" cy="13" r="1.1" fill="currentColor"/>
+                                    <circle cx="12" cy="13" r="1.1" fill="currentColor"/>
+                                    <circle cx="16.5" cy="13" r="1.1" fill="currentColor"/>
+                                    <circle cx="7.5" cy="17" r="1.1" fill="currentColor"/>
+                                    <circle cx="12" cy="17" r="1.1" fill="currentColor"/>
+                                    <circle cx="16.5" cy="17" r="1.1" fill="currentColor"/>
+                                </svg>
+                                <span class="actividad-date-text">12-13 de Septiembre</span>
+                            </div>
+                            <h3 class="actividad-title">FERIA ROPA USADA</h3>
+                            <p class="actividad-desc">Aquí puede ir una descripción corta...</p>
+                            <div class="actividad-btn-wrap">
+                                <a href="#" class="actividad-btn-pill">Ver Bases</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Botón inferior centrado + Ver Más -->
+        <div class="actividades-actions-center">
+            <a href="{{ enlace_ver_mas_actividades|default('#') }}" class="btn-orange-pill">+ Ver Más</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * Plantilla de filas para la vista Académicos - USACH Nivel 3.
+ */
+#}
+<div class="academicos-grid">
+  {% if academicos_list is not empty %}
+    {% for academico in academicos_list %}
+      <article class="academico-card">
+        <div class="academico-foto-wrapper">
+          <a href="{{ academico.url }}">
+            {% if academico.foto %}
+              <img src="{{ academico.foto }}" alt="{{ academico.nombre }}" class="academico-foto">
+            {% else %}
+              <div class="academico-foto-placeholder">
+                <svg viewBox="0 0 24 24" width="60" height="60" fill="#008077"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              </div>
+            {% endif %}
+          </a>
+        </div>
+
+        <h3 class="academico-nombre">
+          <a href="{{ academico.url }}">{{ academico.nombre }}</a>
+        </h3>
+
+        {% if academico.cargo %}
+          <div class="academico-cargo">{{ academico.cargo }}</div>
+        {% endif %}
+
+        {% if academico.correo %}
+          <div class="academico-correo">
+            <a href="mailto:{{ academico.correo }}">{{ academico.correo }}</a>
+          </div>
+        {% endif %}
+
+        {% if academico.telefono %}
+          <div class="academico-telefono">{{ academico.telefono }}</div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  {% else %}
+    {% for row in rows %}
+      <div class="academico-card">
+        {{ row.content }}
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>

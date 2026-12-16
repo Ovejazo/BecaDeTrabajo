@@ -1,0 +1,4 @@
+secciones:
+  css:
+    component:
+      css/secciones.css: {}

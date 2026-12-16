@@ -1,0 +1,19 @@
+langcode: es
+status: false
+dependencies:
+  module:
+    - usach_secciones
+  theme:
+    - tema_institucional
+id: tema_institucional_usach_actividades
+theme: tema_institucional
+region: modulos_opcionales
+weight: 0
+provider: null
+plugin: 'usach_seccion:actividades'
+settings:
+  id: 'usach_seccion:actividades'
+  label: 'Actividades'
+  label_display: ''
+  provider: usach_secciones
+visibility: {}

@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Plantilla del bloque Sección Destacados - USACH Nivel 3.
+ */
+#}
+<section class="section-destacados-nivel3" id="destacados">
+    <div class="container">
+        <div class="section-header-left">
+            <h2 class="section-title-teal">{{ seccion_titulo|default('Destacados') }}</h2>
+        </div>
+
+        <div class="destacados-n3-grid">
+            {% if destacado_1_img %}
+                <div class="destacado-n3-card">
+                    <img src="{{ destacado_1_img }}" alt="{{ destacado_1_alt }}" style="width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;">
+                </div>
+            {% elseif content.field_imagen_1|render %}
+                <div class="destacado-n3-card">
+                    {{ content.field_imagen_1 }}
+                </div>
+            {% endif %}
+
+            {% if destacado_2_img %}
+                <div class="destacado-n3-card">
+                    <img src="{{ destacado_2_img }}" alt="{{ destacado_2_alt }}" style="width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;">
+                </div>
+            {% elseif content.field_imagen_2|render %}
+                <div class="destacado-n3-card">
+                    {{ content.field_imagen_2 }}
+                </div>
+            {% endif %}
+
+            {% if destacado_3_img %}
+                <div class="destacado-n3-card">
+                    <img src="{{ destacado_3_img }}" alt="{{ destacado_3_alt }}" style="width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;">
+                </div>
+            {% elseif content.field_imagen_3|render %}
+                <div class="destacado-n3-card">
+                    {{ content.field_imagen_3 }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
