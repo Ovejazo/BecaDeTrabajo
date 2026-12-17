@@ -1,66 +1,25 @@
-# Plantillas Institucionales USACH (Full Site Editing / Gutenberg)
+# Plantillas institucionales USACH
 
-Repositorio oficial del proyecto de desarrollo de plantillas y temas de bloques para la **Universidad de Santiago de Chile (USACH)**, desarrollado bajo las Normas Gráficas 2023 y el estándar nativo de WordPress (sin plugins de terceros).
+Este repositorio reúne el trabajo original de las plantillas web de nivel 2 y nivel 3 para la Universidad de Santiago de Chile. Cada nivel tiene su propio diseño. Las unidades pueden elegir qué secciones opcionales usar y en qué orden aparecen en la portada.
 
----
+## Contenido del repositorio
 
-## 📁 Estructura del Repositorio
+| Carpeta | Contenido |
+| --- | --- |
+| [Nivel 2 en Drupal](Plantilla-nivel-2/Drupal/Nivel2-Nueva/) | Proyecto de nivel 2 y tema institucional. |
+| [Práctica de nivel 2](Plantilla-nivel-2/Drupal/Practica/) | Implementación de práctica en Drupal con el tema de Historia. |
+| [Nivel 3 en Drupal](Plantilla-nivel-3/) | Tema, archivos del sitio y exportación histórica de la base de datos. |
+| [Prototipos de nivel 2 para WordPress](Plantilla-nivel-2/Wordpress/) | Prototipo HTML de nivel 2 con piezas reutilizables de cabecera y pie. |
+| [Recursos de diseño](recursos/) | Maquetas, documentos e imágenes de referencia. |
 
-El proyecto se encuentra ordenado de forma modular en dos carpetas principales:
+## Instalaciones de trabajo y migración
 
-```text
-├── tema-usach/                   # Carpeta completa del Tema de WordPress (Lista para instalar/comprimir)
-│   ├── parts/
-│   │   ├── header.html           # Cabecera institucional USACH (curvas inferiores 35px, logo, menú)
-│   │   └── footer.html           # Pie de página institucional USACH (curvas superiores 35px, 3 columnas de logos)
-│   ├── templates/
-│   │   └── plantilla-nivel-3.html# Plantilla completa de página para Institutos y Centros (Nivel 3)
-│   ├── patterns/
-│   │   ├── plantilla-nivel-2.php # Patrón completo Nivel 2 (Departamentos, ej: Historia)
-│   │   └── plantilla-nivel-3.php # Patrón completo Nivel 3 (Institutos / Centros, ej: IDEA)
-│   ├── theme.json                # Paleta oficial USACH 2023, tipografías y herramientas de diseño
-│   ├── functions.php             # Registro de patrones de bloques y soportes del tema
-│   ├── style.css                 # Metadatos del tema y estilos base
-│   ├── index.php                 # Entrada clásica
-│   ├── page.php                  # Plantilla para páginas
-│   ├── single.php                # Plantilla para entradas individuales
-│   ├── Plantilla2.php            # Plantilla alternativa clásica PHP Nivel 2
-│   └── Plantilla3.php            # Plantilla alternativa clásica PHP Nivel 3
-│
-├── recursos/                     # Maquetas y manuales de referencia del proyecto
-│   ├── PLANTILLAS WEB_NIVEL 2_Plantilla Nivel 2.pdf
-│   ├── PLANTILLAS WEB_NIVEL 3_Plantilla Nivel 3.pdf
-│   └── Usach-P1.png
-│
-├── .gitignore
-└── README.md
-```
+Los sitios de trabajo se ejecutan con **DDEV y Docker**. Nivel 2 usa Drupal 10 y nivel 3 usa Drupal 11. Para reconstruirlos en otro equipo, usa la copia de entrega, que reúne la configuración de DDEV, los archivos de Composer, los temas, los módulos y sus instrucciones de instalación.
 
----
+En la carpeta de trabajo original, esa copia está en `scratch/respaldo-plantillas-usach/repositorio/`. Su `README.md` explica cómo restaurar los dos sitios. La guía `drupal/nivel-3/docs/README.md` detalla cómo administrar la portada de nivel 3 y mantener su código. Como Git ignora `scratch/`, pide al equipo la copia de entrega o la URL del repositorio nuevo si llegaste aquí desde un clon.
 
-## 🎨 Identidad Gráfica USACH 2023
+Los respaldos actuales de las bases de datos se comparten por un canal privado. Las bases contienen el contenido y la configuración activa de cada sitio, incluidas sus vistas, menús y colocaciones de bloques.
 
-Configurada en `tema-usach/theme.json`:
-* **Teal Institucional (Pantone 3272 C):** `#00A499`
-* **Terracota Institucional (Pantone 716 C):** `#EA7600`
-* **Gris Pizarra (Pantone 432 C):** `#394049`
-* **Paleta Complementaria PEI 2030:** Púrpura (`#8C4799`), Azul (`#498BCA`), Amarillo (`#EAAA00`), Rojo (`#C8102E`).
+## Secciones opcionales
 
----
-
-## 🚀 Cómo instalar y utilizar en WordPress
-
-### Método 1: Instalar como Tema de WordPress (Recomendado)
-1. Copia la carpeta **`tema-usach`** dentro de tu instalación de WordPress:
-   `wp-content/themes/tema-usach/` (o puedes comprimir la carpeta `tema-usach` en un `.zip` y subirla en *Apariencia > Temas > Añadir nuevo*).
-2. En el panel de WordPress, ve a **Apariencia > Temas** y activa **Plantillas USACH**.
-3. En **Apariencia > Editor > Plantillas**, verás disponible automáticamente la **Plantilla Nivel 3 - Instituto / Centro (USACH)**.
-
-### Método 2: Usar los Patrones de Bloques
-1. Con el tema activo, crea o edita cualquier página en WordPress.
-2. Haz clic en el botón `+` (Añadir bloque) > pestaña **Patrones** > categoría **USACH - Plantillas Oficiales**.
-3. Inserta **Plantilla Nivel 3**: el diseño completo (Hero, Noticias en grilla 38%/62%, Galería con tarjetas redondas, Alianzas y Footer) se cargará listo para editar.
-
-### Método 3: Copiar bloques directamente
-Si estás usando cualquier otro tema de bloques (como Twenty Twenty-Five):
-* Abre el archivo `tema-usach/templates/plantilla-nivel-3.html` (o `tema-usach/parts/header.html` / `footer.html`), copia su contenido y pégalo (`Ctrl + V`) directamente en el editor visual de WordPress.
+En la versión de entrega, el módulo compartido `usach_secciones` ofrece Actividades, Alianzas, Biblioteca digital, Preguntas frecuentes e Indicadores para ambos niveles. En nivel 3, el administrador puede activar, desactivar y reordenar las secciones desde **Estructura → Diseño de bloques → USACH Nivel 3 NUEVO → Módulos opcionales**.
