@@ -12,8 +12,8 @@ ddev composer install
 ~~~
 
 ~~~sh
-PS C:\WINDOWS\System32> $ddev = "$env:USERPROFILE\Proyectos\drupal-docker\ddev\ddev.exe"
-PS C:\WINDOWS\System32> & $ddev start proyecto-nivel2 usach-nivel3
+$ddev = "$env:USERPROFILE\Proyectos\drupal-docker\ddev\ddev.exe"
+& $ddev start proyecto-nivel2 usach-nivel3
 ~~~
 Abre http://usach-nivel3.ddev.site:8080/ o consulta la dirección con ddev describe. Si ya tienes otro proyecto local con el nombre usach-nivel3, usa un nombre distinto para esta copia.
 
