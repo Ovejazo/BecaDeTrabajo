@@ -11,6 +11,10 @@ ddev start
 ddev composer install
 ~~~
 
+~~~sh
+PS C:\WINDOWS\System32> $ddev = "$env:USERPROFILE\Proyectos\drupal-docker\ddev\ddev.exe"
+PS C:\WINDOWS\System32> & $ddev start proyecto-nivel2 usach-nivel3
+~~~
 Abre http://usach-nivel3.ddev.site:8080/ o consulta la dirección con ddev describe. Si ya tienes otro proyecto local con el nombre usach-nivel3, usa un nombre distinto para esta copia.
 
 Para una instalación nueva, sigue el instalador de Drupal y luego activa el tema usach_theme_nuevo y el módulo usach_secciones. Los bloques de ejemplo se pueden habilitar en Diseño de bloques, en la región Módulos opcionales.
